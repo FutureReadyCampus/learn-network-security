@@ -27,7 +27,7 @@
 <rect x="250" y="252" width="220" height="74" rx="8" fill="#ffffff" stroke="#dededb" stroke-width="1.5"/>
 <text y="283.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="360.0" dy="0.0">오류 전체와 친 명령을</tspan><tspan x="360.0" dy="21.0">AI 에게 묻기 (.env · 키 지움)</tspan></text>
 <rect x="480" y="252" width="220" height="74" rx="8" fill="#e4f3ea" stroke="#1f7a4a" stroke-width="1.5"/>
-<text y="283.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="590.0" dy="0.0">정답 보기 또는</tspan><tspan x="590.0" dy="21.0">초안에 「모름 — 막힌 곳」</tspan></text>
+<text y="283.8" font-size="15" fill="#292929" text-anchor="middle"><tspan x="590.0" dy="0.0">처음 다른 출력 찾기</tspan><tspan x="590.0" dy="21.0">초안에 「모름 — 막힌 곳」</tspan></text>
 <line x1="241" y1="289" x2="248" y2="289" stroke="#666660" stroke-width="2" marker-end="url(#a-p04)"/>
 <line x1="471" y1="289" x2="478" y2="289" stroke="#666660" stroke-width="2" marker-end="url(#a-p04)"/>
 <rect x="20" y="338" width="680" height="34" rx="8" fill="#fbf0dc" stroke="#9a6200" stroke-width="1.5"/>
