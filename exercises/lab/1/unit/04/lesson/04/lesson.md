@@ -20,7 +20,7 @@ source:
 >
 > 회수한 뒤에는 같은 사용자 · 권한으로 접근을 다시 판정해서 정말 막혔는지 확인해 주세요. 회수했다고 적어 놓고 여전히 접근이 허용되면 안 됩니다.」
 > - **왜 중요한가**: 회수했다는 기록만으로는 부족합니다. 다시 판정해 보아야 정말 막혔는지 알 수 있고, 이력이 있어야 나중에 누가 언제 왜 없앴는지 설명할 수 있습니다. 예를 들어 junho 가 「어제까지 되던 조회가 왜 막혔죠?」라고 물으면 이력을 보고 답합니다.
-> - 이 실습에서 하는 일: 대부분은 미리 채워 두었고, `execute_revocation` 의 빈칸 두 곳(① · ②)만 한 줄씩 직접 씁니다.
+> - 이 실습에서 하는 일: 대부분은 미리 채워 두었고, `execute_revocation` 의 두 곳(① · ②)만 한 줄씩 직접 고칩니다.
 > - 실행 결과와 이력은 실습 4-1 결과와 함께 블로그 기록에 정리합니다.
 
 ## 왜 전후 판정과 이력이 필요한가
@@ -50,8 +50,8 @@ source:
 | `approval` | 승인 상태 |
 | `result` | 「실행」 또는 「대기」 |
 
-- `result` 의 「대기」는 `approval` 이 「승인 대기」라서 실행하지 않았다는 뜻입니다.
-- **직접 쓰는 곳은 `execute_revocation` 의 빈칸 두 곳**(① · ②)입니다. 두 곳 모두 한 줄이고, 나머지는 미리 채웠습니다.
+- 완성한 코드에서 `result`의 「대기」는 `approval`이 「승인 대기」라서 실행하지 않았다는 뜻입니다.
+- **직접 쓰는 곳은 `execute_revocation` 의 두 곳**(① · ②)입니다. 두 곳 모두 한 줄이고, 나머지는 미리 채웠습니다.
 
 | 함수 | 직접 쓰는 곳 | 하는 일 |
 |---|---|---|
@@ -84,7 +84,7 @@ source:
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/access_control` 안에 `revoke.py` 와 `exercise4-2_run.py` 두 파일을 만들고, `revoke.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/access_control` 안에 `revoke.py` 와 `exercise4-2_run.py` 두 파일을 만들고, `revoke.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 고칩니다.
 2. 실행해서 <mark>회수 결과</mark>(단계 1: 실행), <mark>회수 전후의 판정</mark>(단계 2: 확인), <mark>저장한 이력</mark>(단계 3: 저장)을 읽고, 새로 생긴 `revocation_log.json` 파일도 열어 봅니다.
 
 <h3><code>revoke.py</code></h3>
@@ -134,12 +134,14 @@ def execute_revocation(plans, users, roles, exceptions, now):    # 계획 · 사
     """
     log = []                                                     # 이력을 담을 빈 리스트
     for plan in plans:                                           # 계획을 하나씩 꺼낸다
-        # ① plan["approval"] 이 "승인 대기" 이면 (==)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
-#|         if plan["approval"] == "승인 대기":
+        # ① True를 승인 상태가 "승인 대기"인지 확인하는 식으로 바꿉니다.   # ←
+        if True:
+#|=         if plan["approval"] == "승인 대기":
             result = "대기"                                      # 실행하지 않고 대기로 남긴다
         else:                                                    # 승인 불필요이거나 승인됨이면
-            # ② apply_plan 에 plan, users, roles, exceptions 를 넘겨 호출한다   # ← 이 주석 바로 아래 줄에 씁니다 (12칸)
-#|             apply_plan(plan, users, roles, exceptions)
+            # ② 다음 줄 전체를 apply_plan 호출로 바꿉니다.   # ←
+            raise NotImplementedError("② 회수 함수 호출을 채워 주세요.")
+#|=             apply_plan(plan, users, roles, exceptions)
             result = "실행"                                      # 실행했다고 남긴다
         entry = {                                                 # 회수 이력 한 개의 값을 묶는다(여러 줄)
             "time": now,                                         # 시각
@@ -154,12 +156,12 @@ def execute_revocation(plans, users, roles, exceptions, now):    # 계획 · 사
 
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 `for` 안쪽의 `if` 줄이라 8칸, ② 는 `else` 안쪽이라 12칸에서 시작합니다.
+- ①은 `if True:`의 `True`만 바꿉니다. ②는 `raise`로 시작하는 줄 전체를 함수 호출 한 줄로 바꿉니다. 두 줄 모두 들여쓰기는 그대로 둡니다.
 - 미리 채운 `save_log` 의 `json.dump(log, log_file, …)` 는 리스트를 JSON 글자로 바꿔 파일에 씁니다. `ensure_ascii=False` 는 한글을 `\uXXXX` 같은 기호로 바꾸지 않고 그대로 쓰게 하고, `indent=2` 는 사람이 읽기 좋게 두 칸씩 들여 씁니다.
 
 <h3>직접 쓰는 곳</h3>
 
-| 빈칸 | 쓰는 줄 | 들여쓰기 |
+| 번호 | 완성할 줄 | 들여쓰기 |
 |---|---|---|
 | ① | 승인 상태가 「승인 대기」이면 (`if … == …:`) | 8칸 |
 | ② | `apply_plan` 을 불러 실제로 회수 | 12칸 |
@@ -174,10 +176,10 @@ print(plan["approval"] == "대기")                   # False · 글자가 하�
 
 - ② 는 함수를 부르는 한 줄입니다. 리턴 값은 쓰지 않으므로 `=` 없이 `함수이름(값1, 값2, …)` 만 씁니다. 넘길 값은 `apply_plan` 의 `def` 줄에 적힌 순서대로입니다.
 
-**채우기 전에 실행하면** `else:` 줄에서 `IndentationError: unindent does not match any outer indentation level` 오류가 납니다. ① 자리의 `if` 줄이 없어서 `else:` 와 짝이 되는 줄도, 같은 들여쓰기(8칸)의 줄도 없기 때문입니다. ① 을 쓰면 사라집니다.
+**시작 코드를 실행하면** 단계 1에 `실행 0 건, 대기 8 건`이 나옵니다. `if True:` 때문에 모든 계획이 대기로 남고, 단계 2의 여덟 줄은 모두 `그대로`입니다.
 
-- ① 확인: ① 만 쓰고 실행하면 오류 없이 돌아가고 `실행 7 건, 대기 1 건` 이 나옵니다. 그런데 단계 2의 여덟 줄이 모두 `그대로` 이고 junho 의 `SALES:QUERY` 도 `허용(역할 권한) -> 허용(역할 권한)` 입니다. 이력에는 「실행」이라고 적혔지만 실제로는 아무것도 지우지 않은 것입니다. 막히면: 위 문법 상자의 `plan["approval"] == "승인 대기"` 앞에 `if`, 끝에 `:` 를 붙입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2의 첫 줄이 `junho SALES:QUERY | 허용(역할 권한) -> 거부(권한 없음) | 바뀜` 이면 성공입니다. `NameError` 가 나오면 함수 이름이나 넘기는 값의 이름에 오타가 있는 것입니다. 막히면: `revoke.py` 의 `def apply_plan(…)` 줄을 보고 괄호 안의 이름 네 개를 그대로 옮깁니다.
+- ① 확인: ①만 바꾸고 실행하면 `NotImplementedError: ② 회수 함수 호출을 채워 주세요.`가 나옵니다. 실행할 계획을 만났지만 아직 회수 함수가 없어서 멈춘 것입니다. 이때는 이력 파일을 새로 쓰지 않습니다. 막히면 위 문법 상자에서 승인 대기를 확인하는 식을 찾아보세요.
+- ② 확인: ②까지 바꾸고 실행하면 단계 2의 첫 줄이 `junho SALES:QUERY | 허용(역할 권한) -> 거부(권한 없음) | 바뀜` 이면 성공입니다. `NameError` 가 나오면 함수 이름이나 넘기는 값의 이름에 오타가 있는 것입니다. 막히면: `revoke.py` 의 `def apply_plan(…)` 줄을 보고 괄호 안의 이름 네 개를 그대로 옮깁니다.
 
 <h3><code>exercise4-2_run.py</code></h3>
 
@@ -258,20 +260,20 @@ print("저장", count, "건, 다시 읽은 건수", len(saved), "건, 첫 이력
 
 1. **[VS Code]** 파일 `revoke.py` · `exercise4-2_run.py` 를 만들고, 위에서 같은 이름이 붙은 코드 상자의 내용을 붙여 넣어 저장합니다.
    - 두 파일 모두 `access_control` 폴더를 오른쪽 클릭 › **New File** 로 만듭니다.
-2. **[터미널]** `pwd` 의 결과가 `access_control` 로 끝나는지 확인하고, **채우기 전에** 한 번 실행해서 `IndentationError` 가 나는지 봅니다.
+2. **[터미널]** `pwd` 의 결과가 `access_control` 로 끝나는지 확인하고, **채우기 전에** 한 번 실행해서 `실행 0 건, 대기 8 건`이 나오는지 봅니다.
    ```bash
    pwd
    python exercise4-2_run.py
    ```
 
 <!-- checklist -->
-- [ ] `revoke.py` · `exercise4-2_run.py` 를 만들어 붙여 넣고, 채우기 전에 실행해 `IndentationError` 를 봤다
+- [ ] `revoke.py` · `exercise4-2_run.py` 를 만들어 붙여 넣고, 채우기 전에 실행해 `실행 0 건, 대기 8 건`을 확인했다
 <!-- /checklist -->
 
 3. **[VS Code]** `revoke.py` 의 `# ←` 두 곳(① · ②)을 차례로 채웁니다. 하나 쓸 때마다 다시 실행해 위 「직접 쓰는 곳」의 확인과 같은지 봅니다. 2.1 의 그림을 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `revoke.py` 의 빈칸 ① · ② 를 하나씩 채우고, 쓸 때마다 실행해 「직접 쓰는 곳」의 확인과 맞춰 봤다
+- [ ] `revoke.py` 의 ① · ②를 하나씩 채우고, 쓸 때마다 실행해 「직접 쓰는 곳」의 확인과 맞춰 봤다
 <!-- /checklist -->
 
 4. **[터미널]** 다 채운 뒤 다시 실행합니다.

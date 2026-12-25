@@ -20,7 +20,7 @@ source:
 >
 > 다만 퇴사한 사람의 역할을 비우면 그 사람이 역할로 받던 권한이 모두 없어집니다. 이렇게 권한이 2개 이상 사라지는 회수는 조회 권한이어도 승인을 받아 주세요. 8건 가운데 어느 것이 승인 대상인지 가려서, 계획마다 승인 상태를 적어 주세요. 보안 책임자가 승인한 것과 아직 기다리는 것도 구분해 주세요.」
 > - **왜 중요한가**: 중요한 권한을 한 사람이 혼자 정하면 실수하거나 일부러 나쁘게 쓸 수 있습니다. 승인 상태가 적혀 있으면 어느 회수가 승인을 받았고 어느 회수가 아직 기다리는지 바로 알 수 있습니다.
-> - 이 실습에서 하는 일: 대부분은 미리 채워 두었고, 빈칸 두 곳(① · ②)만 한 줄씩 직접 씁니다.
+> - 이 실습에서 하는 일: 대부분은 미리 채워 두었고, 두 곳(① · ②)만 한 줄씩 직접 고칩니다.
 > - 실습 4-2까지 마친 뒤 블로그 기록에서 승인 기준과 판단 근거를 정리합니다.
 
 ## 왜 승인이 필요한가
@@ -63,7 +63,7 @@ source:
   - 예: `{"dami:SALES:QUERY": "승인"}` 처럼 키는 「사용자:권한」 문자열입니다. 여기에 없는 계획은 아직 결정하지 않은 것입니다.
   - dami 의 `SALES:QUERY` 계획은 둘(역할 해제, 예외 3번 삭제)이지만 결정 키 `dami:SALES:QUERY` 는 같습니다.
   - 다만 결정은 승인이 필요한 계획에서만 봅니다. 예외 3번 삭제는 조회 권한 한 건(영향 1)이라 승인이 필요 없으므로, 결정이 있어도 「승인 불필요」가 됩니다.
-- **직접 쓰는 곳은 빈칸 두 곳**(① · ②)입니다. 두 곳 모두 한 줄이고, 나머지는 미리 채웠습니다.
+- **직접 쓰는 곳은 두 곳**(① · ②)입니다. 두 곳 모두 한 줄이고, 나머지는 미리 채웠습니다.
 
 | 함수 | 직접 쓰는 곳 | 하는 일 |
 |---|---|---|
@@ -86,7 +86,7 @@ source:
 
 <h2>할 일</h2>
 
-1. 작업 폴더 `network-study-notes/access_control` 안에 `config/sensitive.json` · `revoke_approve.py` · `exercise4-1_run.py` 세 파일을 만들고, `revoke_approve.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 채웁니다.
+1. 작업 폴더 `network-study-notes/access_control` 안에 `config/sensitive.json` · `revoke_approve.py` · `exercise4-1_run.py` 세 파일을 만들고, `revoke_approve.py` 의 `# ←` 가 있는 <mark>두 곳</mark>(① · ②)을 한 줄씩 고칩니다.
 2. 채우기 <mark>전과 후</mark>에 실행해서 승인 상태(단계 1)와 승인 상태별 건수(단계 2)를 비교합니다.
 
 <h3><code>config/sensitive.json</code></h3>
@@ -124,8 +124,9 @@ def needs_approval(plan, sensitive):                             # 계획 한 �
     """
     is_sensitive = plan["permission"] in sensitive               # 권한이 민감한 권한 리스트에 있는지(True 또는 False)
     is_big_impact = plan["impact"] >= 2                          # 영향이 2건 이상인지(True 또는 False)
-    # ① is_sensitive 이거나 is_big_impact 이면 True 가 되도록 리턴한다 (or)   # ← 이 주석 바로 아래 줄에 씁니다 (4칸)
-#|     return is_sensitive or is_big_impact
+    # ① True를 민감한 권한이거나 영향이 큰지 확인하는 식으로 바꿉니다.   # ←
+    return True
+#|=     return is_sensitive or is_big_impact
 
 
 def mark_approvals(plans, sensitive, decisions):                 # 계획 리스트 · 민감한 권한 리스트 · 승인 결정 딕셔너리를 받는 함수
@@ -136,8 +137,9 @@ def mark_approvals(plans, sensitive, decisions):                 # 계획 리스
     for plan in plans:                                           # 계획을 하나씩 꺼낸다
         item = plan.copy()                                       # 원래 계획은 바꾸지 않고 복사한다
         key = plan_key(plan)                                     # 승인 결정을 찾는 「사용자:권한」 문자열을 만든다
-        # ② decisions 에서 key 의 결정을 꺼내 decision 에 담는다 (.get · 없으면 None)   # ← 이 주석 바로 아래 줄에 씁니다 (8칸)
-#|         decision = decisions.get(key)
+        # ② None을 decisions에서 key의 결정을 꺼내는 식으로 바꿉니다.   # ←
+        decision = None
+#|=         decision = decisions.get(key)
         needs = needs_approval(plan, sensitive)                  # 승인이 필요한 계획인지 알아본다(True 또는 False)
         if not needs:                                            # 승인이 필요하지 않으면
             item["approval"] = "승인 불필요"                     # 바로 회수할 수 있다
@@ -150,11 +152,11 @@ def mark_approvals(plans, sensitive, decisions):                 # 계획 리스
 
 ```
 
-- 주석 줄은 그대로 두고, **각 주석 바로 아래 줄**에 씁니다. ① 은 함수 바로 안쪽이라 4칸, ② 는 `for` 안쪽이라 8칸에서 시작합니다.
+- 각 주석 바로 아래 줄에서 ①은 `True`를, ②는 `None`을 바꿉니다. 이미 있는 `return`과 `decision =`은 그대로 둡니다.
 
 <h3>직접 쓰는 곳</h3>
 
-| 빈칸 | 쓰는 줄 | 들여쓰기 |
+| 번호 | 완성할 줄 | 들여쓰기 |
 |---|---|---|
 | ① | 둘 중 하나라도 참이면 `True` 를 리턴 (`return … or …`) | 4칸 |
 | ② | `decisions` 에서 결정을 꺼내 `decision` 에 담기 (`.get`) | 8칸 |
@@ -173,10 +175,10 @@ print(decisions.get("junho:SALES:CHANGE")) # None · 키가 없으면 오류 대
 - `딕셔너리.get(키)` 는 키가 없을 때 `KeyError` 로 멈추지 않고 `None`(「값 없음」을 뜻하는 파이썬의 특별한 값)을 돌려줍니다. 결정이 아직 없는 계획이 있어서 `[ ]` 대신 `.get` 을 씁니다.
 - 미리 채운 `plan["permission"] in sensitive` 의 `in` 은 값이 리스트 안에 있는지 묻습니다. 예: `"SALES:CHANGE" in ["SALES:CHANGE", "SETTLE:CHANGE"]` 는 `True` 입니다.
 
-**채우기 전에 실행하면** 오류 없이 돌아가지만 8건 모두 「승인 불필요」로 나오고, 단계 2가 `{'승인 불필요': 8}` 입니다. ① 이 비어 있으면 `needs_approval` 이 아무것도 리턴하지 않아(`None`, 거짓으로 봄) 모든 계획이 승인 없이 회수될 뻔한 것입니다. 승인 검사가 빠지면 쓰기 권한도 그대로 지워진다는 것을 보여 주는 결과입니다.
+**시작 코드를 실행하면** 단계 2가 `{'승인 대기': 8}`입니다. ①에서 모든 계획에 승인이 필요하다고 보고, ②에서 승인 결정을 아직 읽지 않았기 때문입니다.
 
-- ① 확인: ① 만 쓰고 실행하면 `NameError: name 'decision' is not defined` 가 나옵니다(파이썬 버전에 따라 뒤에 `Did you mean: 'decisions'?` 가 붙습니다). ② 를 아직 안 써서 나는 오류이니 정상입니다. 막히면: 바로 위 두 줄이 만든 `is_sensitive` 와 `is_big_impact` 를 `or` 로 잇고 앞에 `return` 을 붙입니다.
-- ② 확인: ② 까지 쓰고 실행하면 단계 2가 `{'승인 불필요': 5, '승인됨': 2, '승인 대기': 1}` 이면 성공입니다. `KeyError: 'junho:SALES:QUERY'` 가 나오면 `decisions[key]` 로 쓴 것이니 `.get` 으로 바꿉니다. 막히면: 위 문법 상자의 `decisions.get("dami:SALES:QUERY")` 에서 따옴표 문자열 자리에 `key` 를 넣고, 앞에 `decision = ` 을 붙입니다.
+- ① 확인: ①만 바꾸면 단계 2가 `{'승인 불필요': 5, '승인 대기': 3}`입니다. 세 건은 아직 결정을 읽지 않아 기다립니다. 막히면 `is_sensitive`와 `is_big_impact`를 `or`로 이어 보세요.
+- ② 확인: ②까지 바꾸고 실행하면 단계 2가 `{'승인 불필요': 5, '승인됨': 2, '승인 대기': 1}` 이면 성공입니다. `KeyError: 'junho:SALES:QUERY'` 가 나오면 `decisions[key]` 로 쓴 것이니 `.get` 으로 바꿉니다. 막히면: 위 문법 상자의 `decisions.get("dami:SALES:QUERY")` 에서 따옴표 문자열 자리에 `key` 를 넣습니다.
 
 <h3><code>exercise4-1_run.py</code></h3>
 
@@ -224,20 +226,20 @@ print(counts)                                                    # 승인 상태
 - [ ] `config/sensitive.json` 을 만들어 붙여 넣고 `python -m json.tool config/sensitive.json` 으로 정상인지 확인했다
 <!-- /checklist -->
 
-4. **[터미널]** `pwd` 의 결과가 `access_control` 로 끝나는지 확인하고, **채우기 전에** 한 번 실행해서 8건이 모두 「승인 불필요」로 나오는지 봅니다.
+4. **[터미널]** `pwd` 의 결과가 `access_control` 로 끝나는지 확인하고, **채우기 전에** 한 번 실행해서 8건이 모두 「승인 대기」로 나오는지 봅니다.
    ```bash
    pwd
    python exercise4-1_run.py
    ```
 
 <!-- checklist -->
-- [ ] `revoke_approve.py` · `exercise4-1_run.py` 를 만들어 붙여 넣고, 채우기 전에 실행해 8건 모두 「승인 불필요」인 것을 봤다
+- [ ] `revoke_approve.py` · `exercise4-1_run.py` 를 만들어 붙여 넣고, 채우기 전에 실행해 8건 모두 「승인 대기」인 것을 봤다
 <!-- /checklist -->
 
 5. **[VS Code]** `revoke_approve.py` 의 `# ←` 두 곳(① · ②)을 채웁니다. 1.1 의 표와 그림을 보고 씁니다.
 
 <!-- checklist -->
-- [ ] `revoke_approve.py` 의 빈칸 ① · ② 를 채웠다
+- [ ] `revoke_approve.py` 의 ① · ②를 채웠다
 <!-- /checklist -->
 
 6. **[터미널]** 다시 실행합니다. 출력은 두 단계입니다. 단계 1은 `계획 8건` 제목 줄과 계획 여덟 줄(줄마다 승인 상태), 단계 2는 승인 상태별 건수 딕셔너리 한 줄입니다.
