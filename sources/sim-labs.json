@@ -87,13 +87,14 @@
     "id": "sim-07",
     "title": "서브넷 범위 바꾸기",
     "description": "/24는 앞 24비트, /16은 앞 16비트가 같아야 같은 네트워크예요. 두 PC의 마스크를 함께 바꿔 봐요.",
-    "task": "10.0.1.10과 10.0.2.20을 라우터 없이 연결하고 응답이 PC A에 도착한 순간을 찾으세요.",
+    "task": "PC B 주소를 10.0.2.20으로 바꾸세요. 라우터 없이 두 PC를 연결하고 응답이 PC A에 도착한 순간을 찾으세요.",
     "preset": "n07-mask",
     "scenario": "lan",
     "commands": [
       "ping-peer"
     ],
     "controls": [
+      "subnetPeer",
       "prefix"
     ]
   },
