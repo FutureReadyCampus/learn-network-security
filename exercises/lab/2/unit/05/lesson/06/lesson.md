@@ -40,11 +40,12 @@ source:
 | Unit 3 실습 3-2 | `access_detection.py` | 단계 1 · 2 |
 | Unit 4 응용 4-1 및 Unit 3 응용 3-2·3-3 | `saas_detection.py` · `malicious_detection.py` · `correlation.py` | 단계 2 |
 | Unit 4 실습 4-1 | `risk_scores.py` | 단계 2 |
-| 이 Unit 실습 5-1 | `event_summary.py` · `llm_client.py` | 단계 3 |
+| Unit 5 「시작하기」 4번 | `llm_client.py` | 단계 3 |
+| Unit 5 실습 5-1 | `event_summary.py` | 단계 3 |
 | Unit 2 · 3 | `login_detection.py` · `traffic_detection.py` · `alerts.py` | **넣지 않음** |
 | Unit 4 | `evaluation.py` · `tuning.py` · `final_check.py` | **넣지 않음** |
 
-- **없는 파일이 있으면** 표의 「만든 곳」 레슨에서 만듭니다. 선택 응용의 탐지 파일은 각각 그 응용 레슨에서 만듭니다. 핵심 실습 3-2 · 4-1 · 5-1에서 만든 파일은 해당 레슨에 있는 완성 코드를 사용합니다. `llm_client.py` 는 이 Unit 시작하기 4번에 있습니다.
+- **없는 파일이 있으면** 표의 「만든 곳」 레슨에서 만듭니다. 선택 응용의 탐지 파일은 각각 그 응용 레슨에서 만듭니다. 핵심 실습 3-2 · 4-1 · 5-1은 각 레슨의 시작 코드에서 직접 쓰는 부분을 채우고 실행 결과를 확인하세요. `llm_client.py`가 없으면 Unit 5 「시작하기」 4번의 코드 상자 전체를 복사하세요.
 - 표에서 **넣지 않음** 으로 적은 파일은 이런 이유로 뺐습니다.
 
 | 넣지 않은 것 | 만든 곳 | 넣지 않은 이유 |
