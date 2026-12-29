@@ -1,6 +1,15 @@
 ---
 id: u4-l15-계층별-데이터-단위
 title: 데이터는 Stream에서 Frame까지 어떻게 나뉘고 포장될까?
+anatomy:
+  - page: MSS와 MTU
+    device: packet-budget
+    after_paragraph: 3
+    replaces: [l15-mtu-vs-mss.svg]
+  - page: Stream을 Segment로 나누기
+    device: stream-cutter
+    after_paragraph: 1
+    replaces: [l15-stream-segmentation.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-15.md
 wiki_diagram: units/04-layer3-addressing/lessons/05-계층별-데이터-단위/assets/diagrams/lesson-15.svg
 page_metadata:
@@ -607,7 +616,7 @@ TCP에는 한 세그먼트에 실을 수 있는 데이터의 최대 크기 기�
 | MTU | 링크를 지나는 IP 패킷 전체 | IP 헤더 + TCP 헤더 + TCP 데이터 |
 | MSS | TCP 세그먼트 안의 데이터 부분 | TCP 데이터만; TCP·IP 헤더는 제외 |
 
-따라서 MTU가 1,500바이트라면 그 안에는 IP 헤더와 TCP 헤더가 들어갈 자리도 남겨야 하므로, MSS는 MTU보다 작다. 이번에는 크기 관계만 이해하고, 헤더 길이를 빼서 MSS를 계산하는 예는 [Unit 7 Lesson 2의 MSS 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/2/page/6)에서 확인한다.
+MTU가 1,500바이트인 링크에서 IP 패킷을 나누지 않고 보내려면 그 안에 IP 헤더와 TCP 헤더가 들어갈 자리도 남겨야 한다. 상대가 알린 MSS는 옵션이 없는 기본 헤더를 기준으로 한다. TCP 옵션은 기본 헤더에 덧붙는 정보라서 그만큼 데이터를 덜 싣는다. 예를 들어 IPv4 헤더가 20바이트이고 TCP 헤더가 32바이트라면 TCP 옵션은 12바이트다. 링크에는 `1,500 − 20 − 32 = 1,448`바이트가 남는다. 상대가 알린 MSS가 1,200바이트라면 상대 쪽 한도는 `1,200 − 12 = 1,188`바이트다. 두 값 중 작은 1,188바이트까지 실을 수 있다. 기본 헤더 길이를 빼서 MSS를 계산하는 예는 [Unit 7 Lesson 2의 MSS 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/7/lesson/2/page/6)에서 확인한다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -619,7 +628,7 @@ TCP에는 한 세그먼트에 실을 수 있는 데이터의 최대 크기 기�
 
 하나의 Stream이 MSS보다 길면 TCP는 데이터를 여러 조각으로 분할(Segmentation)한다. 각 조각에 TCP 헤더를 붙인 전송 단위가 **세그먼트(Segment)**다. MSS는 세그먼트 안의 데이터 부분에 적용되므로, TCP 헤더를 더한 세그먼트 전체는 MSS보다 클 수 있다.
 
-간단한 계산을 보자. 전송할 데이터가 **1,900바이트**이고 이 예에서 MSS를 **500바이트**로 가정하면, TCP는 데이터 부분을 `500 + 500 + 500 + 400`바이트로 나누어 네 개의 세그먼트에 담는다. 마지막 세그먼트는 남은 데이터만 담으므로 앞의 세 개보다 작다. 실제 연결의 MSS는 상대와 경로 조건에 따라 정해지며, 여기의 500은 분할 원리를 보여 주는 가정값이다.
+간단한 계산을 보자. 전송할 데이터가 **1,900바이트**이고 MSS가 **500바이트**라고 하자. 이 예에서는 IP와 TCP에 옵션이 없고 경로의 MTU도 충분하다고 가정한다. 앞에서부터 MSS만큼씩 채우면 데이터가 `500 + 500 + 500 + 400`바이트로 나뉘어 세그먼트 네 개가 된다. 마지막 세그먼트는 남은 데이터만 담으므로 앞의 세 개보다 작다. 실제로 한 번에 보내는 데이터의 크기는 상대가 알린 MSS와 경로 조건 등에 따라 달라지며, 여기의 500은 분할 원리를 보여 주는 가정값이다.
 
 수신 쪽 TCP가 세그먼트에서 데이터를 꺼내 이어진 Stream으로 제공하는 흐름은 Unit 7 Lesson 1 「TCP와 UDP 개요」에서 다시 살펴본다. 이 페이지에서는 긴 Stream이 MSS를 기준으로 여러 전송 단위가 된다는 점을 익히자.
 
