@@ -1,6 +1,15 @@
 ---
 id: u6-l31-한-번에-끝내는-dns
 title: DNS는 이름을 IP 주소로 바꿔 준다
+anatomy:
+  - page: 지정된 DNS 서버는 담당 서버를 따라 답을 찾는다
+    device: dns-desks
+    after_paragraph: 1
+    replaces: [l31-root-tld-authoritative.svg]
+  - page: DNS 서버도 찾은 답을 잠시 기억한다
+    device: dns-answer-clock
+    after_paragraph: 1
+    replaces: [l31-dns-cache-ttl.svg, l31-cache-ttl-expiry.svg]
 description: 내 컴퓨터가 웹사이트 이름을 IP 주소로 찾는 과정을 살펴봅니다.
 estimated_minutes: 18
 source_url: https://github.com/FutureReadyCampus/course-network/wiki/외워서네트워크
