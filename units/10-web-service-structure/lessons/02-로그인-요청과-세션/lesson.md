@@ -1,6 +1,11 @@
 ---
 id: u10-l02-login-and-session-state
 title: 로그인 요청은 어떻게 서버와 이어질까?
+anatomy:
+  - page: "세션 ID로 로그인 요청을 이어 보기"
+    device: session-ticket
+    after_paragraph: 3
+    replaces: [l35-session-id-cookie.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-35.md
 animations_dir: units/10-web-service-structure/lessons/02-로그인-요청과-세션/assets/animations
 additional_sources:
@@ -287,7 +292,7 @@ HTTP 메서드(Method)는 요청이 자원에 대해 어떤 동작을 하려는�
 
 TCP 연결 상태와 HTTP의 무상태도 서로 다른 층의 이야기다. TCP는 연결을 통해 바이트를 전달하고, HTTP는 요청과 응답의 의미를 정한다. TCP 연결이 유지된다고 해서 HTTP가 사용자의 로그인 상태를 자동 기억하는 것은 아니다. ([HTTP의 무상태 복습](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/9/lesson/4/page/1))
 
-사이트가 매 요청마다 비밀번호를 다시 묻지 않도록, 서버와 브라우저는 쿠키(Cookie)와 세션(Session) 같은 방법을 함께 사용할 수 있다. 두 용어는 같은 것이 아니다. 이어지는 두 페이지에서 브라우저가 보내는 표식과 서버가 기억하는 로그인 상태를 나누어 살펴본다.
+사이트가 매 요청마다 비밀번호를 다시 묻지 않도록, 서버와 브라우저는 쿠키(Cookie)와 세션(Session) 같은 방법을 함께 사용할 수 있다. 두 용어는 같은 것이 아니다. 이 페이지와 다음 페이지에서 브라우저가 보내는 표식과 서버가 기억하는 로그인 상태를 나누어 살펴본다.
 
 
 서버가 로그인 성공을 확인했다고 하자. 서버는 브라우저에 쿠키를 저장하라는 응답을 보낼 수 있고, 브라우저는 이후 조건에 맞는 요청에 그 쿠키를 다시 포함한다. 쿠키는 브라우저가 보관하고 요청과 함께 보내는 작은 데이터다. 서버가 그 값을 어떻게 해석할지는 서비스가 정한다.
