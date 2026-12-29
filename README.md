@@ -18,7 +18,7 @@ Security Automation Labs는 위 세 질문을 따라 보안 업무를 직접 구
 
 위 링크는 검토용 stage 교재입니다. 운영 중인 수업에서는 안내받은 Learn의 교재를 이용하세요.
 
-## Network Foundations · 네트워크 기초
+## Lab 0 · 네트워크 기초 (Network Foundations)
 
 브라우저에 주소를 입력하면 내 컴퓨터의 요청은 어떻게 서버에 도착하고, 응답은 어떤 길을 거쳐 돌아올까요? Network Foundations는 이 질문을 따라 네트워크에서 통신이 이루어지는 과정을 살펴봅니다. 장치와 주소, 패킷의 이동을 이해한 뒤 웹 서비스와 보안까지 연결합니다.
 
