@@ -1,6 +1,15 @@
 ---
 id: u4-l11-ipv4주소의-기본-구조
 title: IPv4 주소는 네트워크와 호스트를 어떻게 구분할까?
+anatomy:
+  - page: 8비트 한 묶음을 읽어 보자
+    device: octet-switches
+    after_paragraph: 2
+    replaces: [l11-byte-place-values.svg]
+  - page: 프리픽스 길이가 경계를 정한다
+    device: prefix-divider
+    after_paragraph: 1
+    replaces: [l11-prefix-boundary.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-11.md
 additional_sources:
   - https://github.com/physical-spark/course-network/blob/90a5cc40dec981b0e37fa334f3fae8ba673c8f32/studio/wiki/honja-network/03-1.md
@@ -812,10 +821,10 @@ IP 주소 한 줄에는 ‘어느 네트워크인가’와 ‘그 네트워크 �
 
 | 주소 | 네트워크 부분 | 호스트 부분 |
 |---|---|---|
-| `192.168.0.10/16` | `192.168` | `1.10` |
+| `192.168.0.10/16` | `192.168` | `0.10` |
 | `192.168.0.10/24` | `192.168.0` | `10` |
 
-호스트 부분은 해당 네트워크 안에서 인터페이스를 구별하는 데 쓰인다. 이 예에서는 마지막 `10`이 남은 8비트의 호스트 부분이다.
+호스트 부분은 해당 네트워크 안에서 인터페이스를 구별하는 데 쓰인다. `/24`에서는 마지막 8비트인 `10`이 호스트 부분이다.
 
 기기는 이 경계를 이용해 목적지가 같은 네트워크에 있는지 판단한다. 다른 네트워크에 있으면 보통 기본 게이트웨이에 먼저 맡긴다. 다음 페이지에서 그 게이트웨이가 하는 일을 살펴본다.
 
