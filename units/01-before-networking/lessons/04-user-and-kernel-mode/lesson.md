@@ -1,6 +1,14 @@
 ---
 id: u1-user-kernel
 title: User mode와 Kernel mode
+anatomy:
+  - page: 하드웨어·소프트웨어와 NIC·드라이버
+    device: driver
+    after_paragraph: 11
+  - page: 애플리케이션·커널과 소켓
+    device: socket
+    after_paragraph: 10
+    replaces: [l04-socket-handset.svg]
 source:
   repository: course-network
   lesson_path: studio/wiki/oeweo-network/lesson-04.md
