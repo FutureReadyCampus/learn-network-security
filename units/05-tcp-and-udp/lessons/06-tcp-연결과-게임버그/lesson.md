@@ -1,6 +1,10 @@
 ---
 id: u5-l30-tcp-연결과-게임버그
 title: TCP 연결과 게임버그
+anatomy:
+  - page: 읽을거리 · 게임 화면과 서버 상태가 어긋날 때
+    device: gem-timeline
+    after_paragraph: 1
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-30.md
 wiki_diagram: units/05-tcp-and-udp/lessons/06-tcp-연결과-게임버그/assets/diagrams/lesson-30.svg
 page_metadata:
