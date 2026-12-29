@@ -1,7 +1,15 @@
 ---
----
 id: u4-l17-ip-헤더-형식
 title: IP 헤더 형식
+anatomy:
+  - page: Version과 IHL로 헤더의 길이를 읽는다
+    device: ihl-boundary
+    after_paragraph: 4
+    replaces: [l17-version-ihl-length.svg]
+  - page: Protocol과 TTL은 전달 중의 역할을 알려 준다
+    device: ttl-dispatch
+    after_paragraph: 2
+    replaces: [l17-protocol-ttl.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-17.md
 additional_sources:
 - https://github.com/FutureReadyCampus/course-network/blob/90a5cc40dec981b0e37fa334f3fae8ba673c8f32/studio/wiki/honja-network/03-1.md
@@ -324,7 +332,7 @@ IP 헤더는 목적지 주소만 적는 칸이 아니다. 받는 컴퓨터의 IP
 
 ## Version과 IHL로 헤더의 길이를 읽는다
 
-IPv4 헤더의 맨 앞 1바이트는 **Version**과 **IHL(Internet Header Length)** 두 값으로 나뉜다. 바이트는 8비트이고, 이 바이트의 앞 4비트가 Version, 뒤 4비트가 IHL이다. IPv4에서 Version 값은 4다. IP 헤더 그림에서 첫 줄이 32비트 단위로 그려져 있다는 점을 기억하면, “한 바이트의 위쪽 절반과 아래쪽 절반을 따로 읽는다”고 이해할 수 있다.
+IPv4 헤더의 맨 앞 1바이트는 **Version**과 **IHL(Internet Header Length)** 두 값으로 나뉜다. 바이트는 8비트이고, 이 바이트의 앞 4비트가 Version, 뒤 4비트가 IHL이다. IPv4에서 Version 값은 4다. 첫 바이트를 2진수 여덟 자리로 쓰면 왼쪽 네 자리가 Version이고 오른쪽 네 자리가 IHL이다.
 
 Wireshark의 원시 바이트에서 첫 값이 `45`로 보인다고 하자. 이 값은 16진수 `0x45`다. 16진수 한 자리는 4비트를 나타내므로 `4`는 `0100`, `5`는 `0101`이다. 따라서 `0100 0101`의 앞 절반 `0100`은 Version 4, 뒤 절반 `0101`은 IHL 5를 뜻한다. 여기서 첫 번째 4는 IP 버전이고, IHL의 단위가 되는 4바이트와는 서로 다른 의미다.
 
@@ -332,7 +340,7 @@ IHL은 헤더 길이를 바이트로 직접 쓰는 값이 아니라, **32비트(
 
 `0x45`를 읽는 순서를 다시 적으면 이렇다. 먼저 16진수 두 자리를 각각 4비트로 바꾸고, 앞 4비트에서 Version을, 뒤 4비트에서 IHL을 읽는다. 그다음 IHL에 4바이트를 곱해 헤더 길이를 구한다. 이 바이트 하나만 읽어도 “IPv4이며, 헤더는 기본 길이인 20바이트”라는 정보를 얻을 수 있다.
 
-**Total Length**는 뒤에서 볼 또 다른 길이 값이다. IHL이 헤더 길이를 알려 준다면 Total Length는 헤더와 페이로드를 합친 IP 패킷 전체 길이를 알려 준다. 둘을 같은 값으로 착각하지 말자. 마지막 페이지의 Wireshark 예시에서 두 길이를 실제로 비교한다. 패킷이 링크에서 통과할 수 있는 MTU보다 크다면 전달 과정에서 단편화가 필요할 수 있지만, 그 판단과 조각을 처리하는 방법은 Unit 6 Lesson 1에서 배운다.
+**Total Length**는 뒤에서 볼 또 다른 길이 값이다. IHL이 헤더 길이를 알려 준다면 Total Length는 헤더와 페이로드를 합친 IP 패킷 전체 길이를 알려 준다. 둘을 같은 값으로 착각하지 말자. 마지막 페이지의 Wireshark 예시에서 두 길이를 실제로 비교한다. IP 패킷의 전체 길이가 링크의 MTU를 넘으면 전달 과정에서 단편화가 필요할 수 있지만, 그 판단과 조각을 처리하는 방법은 Unit 6 Lesson 1에서 배운다.
 
 ### 이 Lesson에서 가져갈 것
 
