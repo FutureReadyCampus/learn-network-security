@@ -1,6 +1,10 @@
 ---
 id: u4-l24-ping과-rtt
 title: Ping과 RTT
+anatomy:
+  - page: 왕복 시간을 비교하기
+    device: echo-stopwatch
+    after_paragraph: 0
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-24.md
 additional_sources:
 - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
@@ -505,7 +509,7 @@ animations_dir: units/04-layer3-addressing/lessons/14-ping과-rtt/assets/animati
 ---
 ## 게임에서 느끼는 지연
 
-같은 게임에 접속했는데 왜 어떤 사람은 반응이 늦게 보일까? 온라인 게임에서는 여러 사용자가 같은 공간의 상태를 일관되게 보도록 동기화해야 한다. 철수·영희·길동이 같은 게임에 참여하는데 서로 다른 상태를 본다면 원활한 진행이 어렵다. 게임에서 ‘핑’이라고 부르는 값은 서버와 데이터를 주고받을 때의 지연을 가리킨다. 네트워크에서는 목적지까지 왕복하는 시간(RTT)으로 지연을 측정할 수 있다.
+같은 게임에 접속했는데 왜 어떤 사람은 반응이 늦게 보일까? 온라인 게임에서는 여러 사용자가 같은 공간의 상태를 일관되게 보도록 동기화해야 한다. 철수·영희·길동이 같은 게임에 참여하는데 서로 다른 상태를 본다면 원활한 진행이 어렵다. 게임에서 ‘핑’이라고 부르는 값은 서버와 데이터를 주고받을 때의 지연을 가리킨다. 네트워크에서는 목적지까지 왕복하는 시간(RTT)으로 지연을 측정할 수 있다. 왕복 시간은 보통 밀리초(ms)로 나타낸다. 1ms는 1초의 1,000분의 1이다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -516,7 +520,7 @@ animations_dir: units/04-layer3-addressing/lessons/14-ping과-rtt/assets/animati
 ## Ping과 RTT
 <!-- learn-page-id: ping-rtt -->
 
-Ping은 프로그램의 이름이다. ICMP(Internet Control Message Protocol)를 이용해 RTT(Round Trip Time), 즉 왕복 시간을 측정한다. ICMP는 IP 통신에서 오류나 상태를 알리는 메시지를 주고받는 프로토콜이다. 앞 Lesson에서 본 TTL 만료 알림도 ICMP이고, Ping은 ICMP의 Echo 요청과 응답을 이용한다. [IPv4 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/1/page/3)와 연결해 보면 ICMP가 IP 패킷 안에서 어떤 역할을 하는지 떠올릴 수 있다.
+Ping은 프로그램의 이름이다. ICMP(Internet Control Message Protocol)를 이용해 RTT(Round Trip Time), 즉 왕복 시간을 측정한다. ICMP는 IP 통신에서 오류나 상태를 알리는 메시지를 주고받는 프로토콜이다. Unit 6 Lesson 1에서 본 TTL 만료 알림도 ICMP 메시지이고, Ping은 ICMP의 Echo 요청과 응답을 이용한다. [IPv4 헤더의 Protocol 필드](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/1/page/3)와 연결해 보면 ICMP가 IP 패킷 안에서 어떤 역할을 하는지 떠올릴 수 있다.
 
 철수는 서버와 왕복하는 데 20ms, 영희는 25ms, 길동은 50ms가 걸린다고 가정하면 사용자 간에 지연 차이가 있다. 이런 차이는 게임의 화면 동기화에 중요한 문제가 된다.
 
@@ -549,7 +553,7 @@ Ping은 네트워크 연결을 살펴보는 간단한 진단 도구다. 예를 �
 ## 어느 구간의 문제인지 좁히기
 <!-- learn-page-id: tracert-definition -->
 
-인터넷이 안 될 때 먼저 실제 네트워크 설정에 표시된 기본 게이트웨이 주소로 Ping을 보낼 수 있다. Windows에서는 `ping -n 4 192.168.0.1`, macOS와 Linux에서는 `ping -c 4 192.168.0.1`처럼 네 번 요청한다. 주소는 내 환경의 게이트웨이 값으로 바꿔야 한다. 응답 줄의 `time`은 왕복 시간(ms), `TTL`은 돌아온 응답 패킷의 남은 전달 한도이며, 마지막 통계의 손실률은 응답하지 않은 요청의 비율이다. Ping 결과의 TTL은 왕복 시간이나 정확한 거리 값이 아니며, 앞 Lesson에서 본 IP TTL과 연결되는 필드다.
+인터넷이 안 될 때 먼저 실제 네트워크 설정에 표시된 기본 게이트웨이 주소로 Ping을 보낼 수 있다. Windows에서는 `ping -n 4 192.168.0.1`, macOS와 Linux에서는 `ping -c 4 192.168.0.1`처럼 네 번 요청한다. 주소는 내 환경의 게이트웨이 값으로 바꿔야 한다. 응답 줄의 `time`은 왕복 시간(ms), `TTL`은 돌아온 응답 패킷의 남은 전달 한도이며, 마지막 통계의 손실률은 응답하지 않은 요청의 비율이다. Ping 결과의 TTL은 왕복 시간이나 정확한 거리 값이 아니며, Unit 6 Lesson 1에서 본 IP TTL과 연결되는 필드다.
 
 게이트웨이는 로컬 네트워크에 가까워 1ms 이내에 응답하는 예도 있다. 더 먼 인터넷 서버와 비교하면 어느 범위에서 문제가 나타나는지 좁혀 볼 수 있다. 같은 명령에서 주소를 실제 원격 서버의 IPv4 주소로 바꿔 네 번 더 측정하면 두 결과를 비교할 수 있다.
 
@@ -557,7 +561,7 @@ Ping은 네트워크 연결을 살펴보는 간단한 진단 도구다. 예를 �
 
 ### 찾아보기: 중간 홉을 보고 싶다면
 
-Windows의 `tracert`, macOS·Linux의 `traceroute`는 목적지까지의 중간 홉을 살펴보는 도구다. 앞 Lesson의 TTL을 작은 값부터 늘려 보내고 돌아오는 메시지를 이용한다. 출력의 앞 번호는 홉 순서이며, `*`는 정해진 시간 안에 해당 탐색 요청의 응답을 받지 못했다는 표시다. 그 라우터가 반드시 고장 났다는 뜻은 아니다. 운영체제마다 탐색 패킷 방식과 옵션이 다르므로 실제 명령 옵션은 도움말에서 찾아본다.
+Windows의 `tracert`, macOS·Linux의 `traceroute`는 목적지까지의 중간 홉을 살펴보는 도구다. TTL을 작은 값부터 차례로 늘려 가며 탐색 요청을 보내고, 돌아오는 메시지로 중간 홉을 확인한다. 출력의 앞 번호는 홉 순서이며, `*`는 정해진 시간 안에 해당 탐색 요청의 응답을 받지 못했다는 표시다. 그 라우터가 반드시 고장 났다는 뜻은 아니다. 운영체제마다 탐색 패킷 방식과 옵션이 다르므로 실제 명령 옵션은 도움말에서 찾아본다.
 
 ### 이 Lesson에서 가져갈 것
 
