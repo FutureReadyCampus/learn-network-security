@@ -1,6 +1,15 @@
 ---
 id: u5-l25-tcp와-udp-개요
 title: TCP와 UDP 개요
+anatomy:
+  - page: Listen · 연결을 기다리기
+    device: listen-gates
+    after_paragraph: 1
+    replaces: [l25-listen-socket.svg]
+  - page: 도착했는데 프로그램이 아직 읽지 않았다면?
+    device: receive-window
+    after_paragraph: 3
+    replaces: [l25-receive-window-slots.svg, receive-capacity.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-25.md
 wiki_diagram: units/05-tcp-and-udp/lessons/01-tcp와-udp-개요/assets/diagrams/lesson-25.svg
 page_metadata:
