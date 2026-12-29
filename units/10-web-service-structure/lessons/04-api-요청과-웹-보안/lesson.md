@@ -1,6 +1,11 @@
 ---
 id: u10-l04-api-and-web-security
 title: API 요청은 어떻게 보호되고 완성될까?
+anatomy:
+  - page: "입력은 브라우저와 서버에서 각각 확인한다"
+    device: signup-checks
+    after_paragraph: 1
+    replaces: [l36-browser-and-server-checks.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-36.md
 animations_dir: units/10-web-service-structure/lessons/04-api-요청과-웹-보안/assets/animations
 additional_sources:
@@ -346,7 +351,7 @@ IPS·WAF·TLS 처리를 맡는 장비의 종류와 배치 원리는 보안 심�
 
 서버가 사용자 입력을 데이터베이스 명령문에 그대로 이어 붙이면 SQL Injection(SQL 삽입 공격)이 생길 수 있다. 예를 들어 입력값의 작은따옴표가 데이터베이스 명령의 경계를 바꾸도록 문자열을 이어 붙이면, 입력 자료가 명령의 일부로 해석될 수 있다. 문제는 특수 기호 자체가 아니라 입력을 명령과 구분하지 않고 처리하는 데 있다. 입력값을 길이와 형식에 맞게 검사하고, 데이터베이스 질의에서는 입력 자료와 명령을 분리하는 안전한 방식을 사용해야 한다.
 
-쿠키 값도 사용자의 브라우저에서 요청과 함께 올 수 있으므로 서버가 확인해야 하는 입력이다. 페이지 앞에서 본 로그인 예에서는 브라우저에 저장된 값만으로 로그인 권한을 결정하지 않고, 서버가 자신이 관리하는 세션 정보와 요청을 확인한다.
+쿠키 값도 사용자의 브라우저에서 요청과 함께 올 수 있으므로 서버가 확인해야 하는 입력이다. 앞서 로그인 요청을 다룬 수업에서 살펴봤듯이, 브라우저에 저장된 값만으로 로그인 권한을 결정하지 않고, 서버가 자신이 관리하는 세션 정보와 요청을 확인한다.
 
 한 줄로 기억하면, **브라우저 검사는 사용을 편하게 하고 서버 검증은 실제 처리를 지킨다.**
 
