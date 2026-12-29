@@ -1,0 +1,316 @@
+.machine-desk {
+  font:
+    700 15px/1.3 system-ui,
+    sans-serif;
+  user-select: none;
+  color: #164c4c;
+}
+.md-guide {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.md-case {
+  position: relative;
+  overflow: hidden;
+  border-radius: 19px;
+  padding: 12px 14px 15px;
+  background: linear-gradient(160deg, #266473, #133b4d);
+  box-shadow:
+    inset 0 3px #5394a1,
+    0 4px #092937;
+  display: grid;
+  gap: 11px;
+  color: #fffbe2;
+}
+.md-lane {
+  --ink: #6ff4ca;
+  --edge: #299d91;
+  min-width: 0;
+}
+.md-lane:nth-child(2) {
+  --ink: #ffdf7e;
+  --edge: #c98824;
+}
+.md-lane:nth-child(3) {
+  --ink: #ffa887;
+  --edge: #de6540;
+}
+.md-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 4px;
+  min-width: 0;
+}
+.md-label strong {
+  font:
+    800 18px/1.25 ui-monospace,
+    monospace;
+  color: var(--ink);
+  background: #092939;
+  min-width: 3em;
+  text-align: center;
+  border-radius: 7px;
+  box-shadow: 0 1px #57909d;
+}
+.md-case [role="slider"] {
+  cursor: grab;
+  touch-action: none;
+  border-radius: 9px;
+}
+.md-case [role="slider"]:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.md-case [role="slider"]:active {
+  cursor: grabbing;
+}
+.md-cells {
+  background: #0c2f3c;
+  display: grid;
+  min-height: 41px;
+  padding: 4px 1px;
+  grid-auto-rows: 1fr;
+}
+.md-cells span {
+  display: grid;
+  place-items: center;
+  margin: 0 2px 3px;
+  background: linear-gradient(#4a8394, #2f6276);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 2px #78a4ac,
+    0 3px #174458;
+  color: white;
+}
+.md-cells [data-lit="true"] {
+  background: linear-gradient(#ffffdc, var(--ink) 45%);
+  box-shadow:
+    0 3px var(--edge),
+    0 0 9px var(--ink);
+  color: #103d46;
+}
+.md-sockets span {
+  border-radius: 24px;
+  min-height: 30px;
+  border: 2px solid #6891a0;
+  background: #132833;
+  font-size: 14px;
+}
+.md-sockets [data-lit="true"] {
+  border-color: var(--edge);
+}
+.md-lights span {
+  min-height: 20px;
+  border-radius: 20px;
+}
+.md-switches {
+  grid-template-columns: repeat(8, 1fr);
+}
+.md-switches span {
+  padding: 3px 0;
+  font-size: 12px;
+}
+.md-switches i {
+  width: 12px;
+  height: 31px;
+  display: block;
+  background: #113341;
+  border-radius: 7px;
+  margin: 2px auto;
+}
+.md-switches i:after {
+  content: "";
+  display: block;
+  width: 20px;
+  margin-left: -4px;
+  height: 15px;
+  border-radius: 5px;
+  box-shadow: 0 3px #ba6e17;
+  transform: translateY(13px);
+  background: #ffc452;
+}
+.md-switches [data-lit="true"] i:after {
+  transform: none;
+}
+.md-track {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.campus .md-track button {
+  padding: 0;
+  min-height: 37px;
+  width: 39px;
+  border-radius: 11px;
+  color: #06323f;
+  background: #fff1ca;
+  box-shadow: 0 3px #d6a968;
+  font-size: 21px;
+}
+.md-rail {
+  flex: 1;
+  height: 36px;
+  position: relative;
+  background: #102d3e;
+  box-shadow:
+    inset 0 3px #061e29,
+    0 1px #52899a;
+}
+.md-rail i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 7px, #143b4844 7px 9px),
+    linear-gradient(var(--ink), var(--edge));
+}
+.md-rail b {
+  position: absolute;
+  top: -2px;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 18px;
+  background: linear-gradient(90deg, white, #f5d381);
+  border-radius: 7px;
+  box-shadow:
+    0 3px #bd843b,
+    1px 2px 5px #092d45;
+}
+.machine-desk[data-clock="true"] .md-case {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+}
+.machine-desk[data-clock="true"] .md-label {
+  flex-direction: column;
+  text-align: center;
+}
+.md-clock {
+  max-width: 166px;
+  margin: auto;
+  filter: drop-shadow(0 4px #b1792f);
+}
+.md-clock svg {
+  display: block;
+  width: 100%;
+  fill: #274856;
+  font-size: 12px;
+}
+@media (max-height: 640px) {
+  .md-case {
+    gap: 7px;
+    padding: 8px 10px 9px;
+  }
+  .machine-desk {
+    font-size: 14px;
+  }
+  .md-cells {
+    min-height: 34px;
+  }
+  .md-label strong {
+    font-size: 16px;
+  }
+  .md-clock {
+    max-width: 120px;
+  }
+  .md-lights span {
+    min-height: 17px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-switches i:after {
+    transition: transform 0.15s;
+  }
+  .machine-desk[data-running="true"] .md-case:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 25%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fffe9d91, transparent);
+    animation: md-scan 0.92s linear both;
+  }
+  @keyframes md-scan {
+    from {
+      transform: translateX(-110%) skewX(-12deg);
+    }
+    to {
+      transform: translateX(510%) skewX(-12deg);
+    }
+  }
+}
+.md-item {
+  display: block;
+  width: min(82%, 21px);
+  max-height: 22px;
+  opacity: 0.48;
+}
+.md-cells [data-lit="true"] .md-item {
+  opacity: 1;
+}
+.md-cells [data-full="true"] {
+  opacity: 0.32;
+}
+.md-sockets {
+  position: relative;
+  padding-bottom: 9px;
+}
+.md-wire {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  display: block;
+  height: 10px;
+  border-bottom: 4px solid var(--ink);
+  border-right: 4px solid var(--ink);
+  border-radius: 0 0 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-cells [data-lit="true"] .md-item {
+    animation: md-load 0.24s ease-out;
+  }
+  @keyframes md-load {
+    from {
+      transform: translateY(-6px) scale(0.65);
+      opacity: 0.4;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .md-wire {
+    transition: width 0.12s ease-out;
+  }
+}
+.md-share {
+  height: 7px;
+  margin: 0 10px 4px;
+  border-radius: 5px;
+  background: #c98824;
+  overflow: hidden;
+}
+.md-share i {
+  display: block;
+  height: 100%;
+  background: #147567;
+}
+.md-lane[data-numbered="true"] .md-rail i {
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff66 0 1px,
+    transparent 1px 10%
+  );
+}
+.md-lane[data-numbered="true"] .md-sockets span {
+  border-radius: 5px;
+  font-size: 13px;
+}
+.md-lane[data-pattern="true"] .md-cells span {
+  font: bold clamp(10px, 3vw, 14px) monospace;
+  margin-inline: 1px;
+}
+.md-label strong {
+  padding-inline: 4px;
+}

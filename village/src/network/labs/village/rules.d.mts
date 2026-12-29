@@ -1,0 +1,21 @@
+export type Mission = {
+  id: string;
+  title: string;
+  action: string;
+  story: [string, string];
+  task: string;
+  hint: string;
+  scene: string;
+  beats: [string, string, string, string];
+  why: string;
+  src: string;
+  film: string;
+  caption: string;
+  lesson: number;
+  page: number;
+  mode: "order" | "pick" | "pair" | "dial" | "switch";
+  names: string[];
+  answer: string[];
+  options: string[];
+};
+export function grade(m: Mission, values: string[]): boolean;

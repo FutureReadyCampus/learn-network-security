@@ -1,0 +1,265 @@
+dialog.nf-lab {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  background: #f5f8f7;
+  color: #162e47;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  overscroll-behavior: contain;
+}
+.nf-lab[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.nf-lab * {
+  box-sizing: border-box;
+}
+.nf-lab > header,
+.nf-lab > footer,
+.nf-launch {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 22px;
+  background: white;
+}
+.nf-lab > header {
+  border-bottom: 1px solid #c9d8d9;
+}
+.nf-lab > footer {
+  border-top: 1px solid #c9d8d9;
+}
+.nf-lab > header b,
+.nf-launch b {
+  font-size: 15px;
+  color: #096762;
+}
+.nf-lab > header select,
+.nf-lab > header button,
+.nf-lab > footer button,
+.nf-launch button {
+  cursor: pointer;
+  font: 600 15px system-ui;
+  border-radius: 12px;
+  border: 1px solid #b3c6c9;
+  background: white;
+  color: #16314a;
+  padding: 10px 16px;
+}
+.nf-lab > header select {
+  max-width: 45vw;
+}
+.nf-lab > footer [data-confirm],
+.nf-launch button {
+  color: white;
+  background: #006b65;
+  border-color: transparent;
+}
+.nf-lab > footer button:hover,
+.nf-launch button:hover {
+  box-shadow: 0 0 0 3px #85dbca;
+}
+.nf-lab > section {
+  min-height: 0;
+  overflow: auto;
+}
+.nf-lab > header span,
+.nf-lab > footer output,
+.nf-launch div {
+  flex: 1;
+}
+.nf-lab :focus-visible {
+  outline: 3px solid #0072c8;
+  outline-offset: 2px;
+}
+.nf-launch {
+  margin: 16px 0;
+  border: 1px solid #91c8c3;
+  border-radius: 16px;
+  background: #effbf8;
+  color: #16314a;
+  text-align: left;
+}
+.nf-launch div {
+  min-width: 210px;
+}
+.nf-launch small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.6;
+}
+body:has(dialog.nf-lab[open]) {
+  overflow: hidden;
+}
+@media (max-width: 760px), (max-height: 510px) {
+  .nf-lab > header,
+  .nf-lab > footer {
+    padding: 6px 9px;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nf-lab > header > b {
+    display: none;
+  }
+  .nf-lab > header > span {
+    min-width: 90px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .nf-lab > header > select,
+  .nf-lab > header > button,
+  .nf-lab > header > button.rv-open,
+  .nf-lab > footer > button {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+  .nf-lab > header > select {
+    max-width: 55vw;
+    flex: 1 1 48%;
+  }
+  .nf-lab > footer > output {
+    font-size: 13px;
+    line-height: 1.45;
+    min-width: 120px;
+    word-break: keep-all;
+  }
+  .nf-lab.variant > footer > output {
+    order: -1;
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .nf-lab > header > button {
+    flex: auto;
+  }
+  .nf-lab > header:has(> select) > span {
+    flex: 1 0 35%;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .nf-lab:not(.variant) > footer > output {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .nf-lab:not(.variant) > footer > button {
+    flex: auto;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .nf-lab > header > select {
+    flex: 1;
+    max-width: 31vw;
+  }
+  .nf-lab > header:has(> select) > span {
+    display: none;
+  }
+  .nf-lab > footer > output,
+  .nf-lab.variant > footer > output {
+    font-size: 12px;
+    flex: 1;
+    order: 0;
+  }
+  .nf-lab.variant > footer {
+    flex-wrap: nowrap;
+  }
+}
+.nf-lab > header button.nf-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 54vw;
+  min-width: 0;
+  flex: 1 1 48%;
+  font-size: 16px;
+  text-align: left;
+}
+.nf-pick span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nf-lab .nf-sheet {
+  width: min(420px, 94vw);
+  max-height: 80dvh;
+  border: none;
+  border-radius: 20px;
+  background: #f4faf9;
+  color: #153648;
+  padding: 0 12px 12px;
+  overscroll-behavior: contain;
+}
+.nf-sheet::backdrop {
+  background: #08253999;
+}
+.nf-sheet > div {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  background: #f4faf9;
+}
+.nf-lab .nf-sheet button {
+  font-size: 16px;
+  min-height: 46px;
+  text-align: left;
+}
+.nf-sheet > button {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.nf-lab .nf-sheet [aria-current="true"] {
+  color: white;
+  background: #046b63;
+}
+@media (pointer: coarse) {
+  .nf-lab :is(select, input, textarea),
+  .rv :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+  .nf-lab button {
+    touch-action: manipulation;
+  }
+  .nf-lab > header:has(.nf-pick) > span {
+    flex: 1 0 35%;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape),
+  (pointer: coarse) and (min-width: 761px) {
+  .nf-lab > header button.nf-pick {
+    max-width: 34vw;
+    flex: 1;
+  }
+  .nf-lab > header:has(.nf-pick) > span {
+    display: none;
+  }
+}
+@media (any-pointer: coarse), (max-width: 760px) {
+  .nf-lab :is(select, input, textarea),
+  .rv :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+  .nf-lab .nf-sheet {
+    max-width: calc(100vw - 24px);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+  .nf-lab > header button.nf-pick {
+    font-size: 16px;
+    transform: none;
+    touch-action: manipulation;
+  }
+}

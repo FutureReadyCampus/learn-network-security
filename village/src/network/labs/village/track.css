@@ -1,0 +1,307 @@
+.toy-track {
+  --steel: #294c5b;
+  --cream: #fff9e6;
+  font-size: clamp(14px, 2.25dvh, 17px);
+  font-weight: 750;
+  line-height: 1.25;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.track-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 7px;
+  color: #176458;
+}
+.track-guide b {
+  flex: none;
+  color: white;
+  background: #23545b;
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 13px;
+}
+.toy-track button,
+.toy-track button[aria-pressed] {
+  display: flex;
+  position: relative;
+  box-shadow: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  font: inherit;
+  touch-action: none;
+  cursor: grab;
+  color: inherit;
+  border-radius: 10px;
+}
+.toy-track button[style*="--drag"] {
+  z-index: 3;
+  cursor: grabbing;
+}
+.toy-track button span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  border-radius: 10px;
+  transform: var(--drag);
+  background: linear-gradient(#fffcf0, #fce5ad);
+  box-shadow:
+    inset 0 2px #fff9,
+    0 3px #b78346,
+    0 4px 4px #47250e52;
+}
+.toy-track button i {
+  display: grid;
+  place-content: center;
+  flex: none;
+  font: 900 14px system-ui;
+  border-radius: 50%;
+  width: 23px;
+  height: 23px;
+  color: #133441;
+  box-shadow:
+    inset 0 2px #fff7,
+    0 2px #193a4259;
+}
+.toy-track i[data-number]::after {
+  content: attr(data-number);
+}
+.track-parts {
+  display: grid;
+  gap: 8px;
+  padding: 9px 9px 12px;
+  border-radius: 16px;
+  background: var(--steel);
+  box-shadow:
+    inset 0 2px 5px #48251f4f,
+    0 2px #173441;
+}
+.rail .track-parts {
+  grid-template-columns: minmax(0, 1fr);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 20px,
+      #92ced4 20px 23px,
+      transparent 23px
+    ),
+    var(--steel);
+}
+.rail button[data-piece] span {
+  justify-content: start;
+  text-align: left;
+  gap: 9px;
+  margin-left: 35px;
+  min-height: clamp(38px, 6dvh, 54px);
+  padding: 4px 9px;
+  transition: margin 0.17s ease;
+}
+.rail button[aria-pressed="true"] span {
+  margin-left: 0;
+  background: linear-gradient(#d6ffe8, #8addc8);
+  box-shadow:
+    inset 0 2px #fff9,
+    0 3px #238470,
+    0 5px 7px #152d3844;
+}
+.rail button span::after {
+  content: "";
+  width: 9px;
+  height: 16px;
+  background: radial-gradient(circle, #17394366 1px, transparent 1.7px) center /
+    4px 5px;
+  margin-left: auto;
+  flex: none;
+}
+.rail .aim,
+.van .aim {
+  outline: 3px dashed #ffcf53;
+  outline-offset: 1px;
+}
+.rail[data-running="true"] [data-piece] span {
+  animation: pulse-rail 0.38s both;
+}
+@keyframes pulse-rail {
+  40% {
+    filter: brightness(1.3);
+    box-shadow: 0 0 15px 2px #fff39b;
+    transform: scale(1.03);
+  }
+}
+
+.freight .track-parts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.freight [data-piece] span {
+  min-height: clamp(44px, 7dvh, 62px);
+  padding: 5px;
+  gap: 5px;
+  background: linear-gradient(#fffeef, #eae8c8);
+}
+.freight [data-piece][aria-pressed="true"] span {
+  box-shadow: inset 0 2px 5px #02473866;
+  background: #9af0d7;
+  outline: 2px solid #42c79b;
+  outline-offset: -2px;
+}
+.freight [data-piece][aria-pressed="true"] span::after {
+  content: "✓";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 17px;
+  color: white;
+  border-radius: 50%;
+  background: #146451;
+  font: bold 13px/17px system-ui;
+}
+.loading-dock {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(140deg, #205d64, #153342);
+  padding: 6px 9px;
+  border-radius: 14px;
+  margin-bottom: 6px;
+}
+.loading-dock[data-over="true"] {
+  box-shadow: inset 0 0 0 3px #6aeed3;
+}
+.trial {
+  color: #e5fff1;
+  font-size: clamp(13px, 2dvh, 16px);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.rail .trial {
+  background: #175668;
+  padding: 6px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  text-align: center;
+}
+.van {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.van [data-slot] {
+  width: clamp(27px, 8vw, 42px);
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: #0b2a39;
+  box-shadow: inset 0 2px 3px #0005;
+}
+.van button {
+  width: 100%;
+  height: 100%;
+}
+.van button span {
+  border-radius: 7px;
+  font: 900 15px system-ui;
+  box-shadow: inset 0 -2px #0003;
+  animation: stamp 0.22s;
+}
+@keyframes stamp {
+  from {
+    transform: scale(0.65);
+  }
+}
+.freight[data-running="true"] [aria-pressed="true"] span {
+  animation: pulse-rail 0.38s both;
+}
+.toy-track[data-layout="talk"] .track-parts {
+  background: #cbe8ee;
+}
+.toy-track[data-layout="talk"] button span {
+  margin: 0 12% 0 0;
+  border-radius: 14px 14px 14px 2px;
+}
+.toy-track[data-layout="talk"] button[data-side="reply"] span {
+  margin: 0 0 0 12%;
+  border-radius: 14px 14px 2px 14px;
+}
+.toy-track[data-layout="layers"] .track-parts {
+  background: #614475;
+  gap: 5px;
+}
+.toy-track[data-layout="layers"] button span {
+  justify-content: center;
+  border-radius: 5px;
+  margin: 0;
+}
+.toy-track[data-layout="layers"] button span::after {
+  display: none;
+}
+.toy-track[data-layout="layers"] button[aria-pressed="true"] span {
+  margin: 0 5%;
+  box-shadow: 0 3px #489387;
+}
+.toy-track[data-layout="route"] button span::after {
+  content: "↓";
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  margin-right: 6px;
+}
+.toy-track[data-layout="route"] button:last-child span::after {
+  display: none;
+}
+.toy-track[data-layout="nodes"] .track-parts {
+  background: #254065;
+}
+.toy-track[data-layout="nodes"] [data-piece] span {
+  border-radius: 24px;
+  background: linear-gradient(#def6ff, #afccff);
+  box-shadow: 0 3px #6c92cc;
+}
+.toy-track[data-layout="nodes"] [aria-pressed="true"] span {
+  background: #9af0d7;
+  box-shadow: inset 0 2px #539c89;
+}
+@media (max-height: 600px), (max-width: 380px) {
+  .track-guide {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .track-parts {
+    gap: 6px;
+    padding: 5px 6px 8px;
+  }
+  .rail button[data-piece] span {
+    min-height: 35px;
+    padding: 3px 5px;
+    gap: 5px;
+  }
+  .freight [data-piece] span {
+    min-height: 39px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .freight [data-piece] i {
+    width: 17px;
+    height: 17px;
+    font-size: 12px;
+  }
+  .loading-dock {
+    padding-top: 3px;
+  }
+  .van [data-slot] {
+    width: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toy-track * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
