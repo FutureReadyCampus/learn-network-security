@@ -41,6 +41,17 @@ jobs:
             --source-revision "$GITHUB_SHA" \
             --source-label "stage · $GITHUB_SHA"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build standalone Network Village
+        working-directory: village
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

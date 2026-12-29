@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/michael-borck/netsim",
+  "revision": "c3075e7fe65b7e17515d802eaef625bab751af58",
+  "license": "MIT",
+  "scope": "unmodified engine, commands and labs/types only; learner UI and capture adapter are separate",
+  "files": {
+    "commands/curl.ts": "99f551a4e5071f5d0778ad038b504d3963ff3bf874a1107eb8ca5b9cffd0a58f",
+    "commands/dhclient.ts": "e0e1ad6947d6a7c25af344f0a167d7d5b116f41ed99c2972aab7cce782792420",
+    "commands/dig.ts": "d9ed11e4965a515b33ec7e752dc49f8266bd19cdb379a128d37f5838e3883fad",
+    "commands/ip-cmd.ts": "ed5344f3762cbe096c5884258158b8b45433ad6f98b6142884acbc6a812cc123",
+    "commands/iptables-util.ts": "6132ed7c3eddf215683c993ea44540f7fce62bdd6f68f008637e53f7c4b68ae9",
+    "commands/iptables.ts": "b16fbc459baefbf11434f825f9721a92ba13dcba9650de244df1d26e3a8dfe2e",
+    "commands/nc.ts": "13d96ec23ec1b244a6eb451095f30d3c23560d4b7be18d1d6a39fc080e2fdc2a",
+    "commands/nft.ts": "fd859a63cf043377e9fe1cc63df61cded51724be276fd03db60a56e7c989b0eb",
+    "commands/ping.ts": "c410d2f2c1c27f24aab4f35d06c9e49ad5587657b3bfda9ada74096ed300bc42",
+    "commands/resolve.ts": "5d654cef0c6860e3a0f468c068bef128388959eb650351ecc6ec90943f7c7e92",
+    "commands/shell.ts": "224f9acf5f43768003ec7e45693867323d2880f6bb5b86b87bfab4fa3a805d70",
+    "commands/traceroute.ts": "b87c8373b2563a9ba4d14bf5cd0d2b50152a8df27e100f280de4ef97056d4508",
+    "engine/conntrack.ts": "449cf3fc478c16ee994a4b4425b61c2807f15216fc2b3376e5c22780dff8e35d",
+    "engine/device.ts": "77f8ed6d0d9104544f1053a2d9a897fb9c54ee2af837723aaa5f192c5a127a8c",
+    "engine/factory.ts": "00ca5c9b55d9e46f234ac9ca265345ecd14e049f1bde7a51b1e1c159475ece56",
+    "engine/firewall-fmt.ts": "d288a4cfa08e9c334a78282922d94554e0cfad33958fe7ecaadac97682621df3",
+    "engine/firewall.ts": "da7c06c874030133d63cab38a756eaab1cda668c3edba8234568dfb078cb61da",
+    "engine/ip.ts": "b9b4c555e6bb1a5839438e0cf90b5991aaae49b3a3f144ef1ea4e686c397c65d",
+    "engine/ipdevice.ts": "0930b2a260d9b60af9ec96f94a2a57262d22cd1f7a686349a8505dbd6a338b33",
+    "engine/network.ts": "e4d62697d759976bd6cce91b1f706eeb7d978c4c554e9301a9161feffd232aaa",
+    "engine/scheduler.ts": "eea324c0b7e4391ceb65a98d6af3b370b1bc00daf23815d0e48b201c77de73c4",
+    "engine/serialize.ts": "07a22e45dbe366278f7b6ede25b8e74422672253eb22b446d3379d47933428b4",
+    "engine/switch.ts": "cc08961e55e8327c264bac176dd3a5a1ef4253c4ddbdd9332c3c9b5ead52f991",
+    "engine/types.ts": "5624aa391bb599a4cb9f33e65291f0a0e1919c3cecc23a1425d3090604f21ee5",
+    "labs/types.ts": "b09f2dca2829d25bf39d253f389a1b161b6ff4e1a11f9c4b453adbbc18680cdb"
+  }
+}

@@ -1,0 +1,154 @@
+.nf-lab.variant .va-room {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #c6ecff;
+}
+.va-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px;
+  background: #153648;
+  color: white;
+  flex-wrap: wrap;
+}
+.va-info output {
+  color: #74ffda;
+  font-weight: 800;
+  font-size: 18px;
+}
+.va-machine {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.va-machine aside {
+  position: absolute;
+  bottom: 4%;
+  max-width: min(92%, 680px);
+  background: #142c45f2;
+  color: white;
+  padding: 16px 22px;
+  border-radius: 18px;
+  pointer-events: none;
+}
+.va-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: #173653;
+  padding: 22px;
+  border: 10px solid #24bda6;
+  border-radius: 24px;
+}
+.va-grid.pipe {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.va-grid button {
+  font: 800 20px system-ui;
+  min-width: 78px;
+  height: 82px;
+  cursor: pointer;
+  background: #fff3dc;
+  color: #142c45;
+  border-radius: 12px;
+  border: none;
+}
+.va-grid.pipe button {
+  font: 42px/1 monospace;
+  width: 82px;
+}
+.va-grid button[aria-pressed="true"] {
+  background: #32ffcd;
+}
+.va-grid button[data-selected="true"] {
+  background: #ffbb48;
+}
+.nf-lab.variant footer button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 760px), (max-height: 510px) {
+  .va-info {
+    gap: 4px 12px;
+    padding: 8px 12px;
+    text-align: center;
+    word-break: keep-all;
+    font-size: 14px;
+  }
+  .va-info output {
+    font-size: 16px;
+  }
+  .va-grid {
+    padding: 8px;
+    gap: 4px;
+    border-width: 5px;
+  }
+  .va-grid button,
+  .va-grid.pipe button {
+    min-width: 0;
+    width: auto;
+    min-height: 44px;
+    height: clamp(44px, 13vh, 76px);
+    font-size: 16px;
+  }
+  .va-grid.pipe button {
+    font-size: clamp(24px, 6vh, 36px);
+    width: clamp(44px, 13vh, 76px);
+  }
+  .va-machine aside {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+@media (max-height: 510px) {
+  .va-info,
+  .va-info output {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .va-machine aside {
+    bottom: 0;
+  }
+}
+@media (pointer: coarse) and (max-width: 760px) {
+  .nf-lab.variant > header > button:not(.nf-pick) {
+    font-size: 13px;
+    padding: 6px 5px;
+    white-space: nowrap;
+  }
+}
+@media (pointer: coarse) and (max-width: 365px) {
+  .nf-lab.variant > header {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .nf-lab.variant > header > button:not(.nf-pick) {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+}
+
+.nf-lab.variant > header > strong {
+  font-size: 16px;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .nf-lab.variant > header > span {
+    flex: 1 0 24%;
+    min-width: 82px;
+  }
+  .nf-lab.variant > header > strong {
+    font-size: 14px;
+  }
+  .nf-lab.variant > header > .stage-home {
+    flex: none;
+  }
+  .nf-lab.variant > header > button:not(.stage-home) {
+    flex: 1 1 19%;
+  }
+}

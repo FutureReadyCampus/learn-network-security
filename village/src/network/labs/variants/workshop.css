@@ -1,0 +1,250 @@
+.workshop {
+  display: flex;
+  padding: clamp(10px, 3vw, 32px);
+  background: radial-gradient(
+    ellipse at 60% 14%,
+    #71ead1,
+    #1a9eb9 68%,
+    #167595
+  );
+  word-break: keep-all;
+}
+.workshop article {
+  margin: auto;
+  width: min(100%, 570px);
+  padding: clamp(15px, 4vw, 30px);
+  border-radius: 24px;
+  background: #fffdf3;
+  box-shadow:
+    0 6px #123a5780,
+    0 20px 60px #143b5736;
+  font-size: clamp(15px, 2vw, 17px);
+  line-height: 1.55;
+}
+.workshop h2 {
+  font-size: clamp(21px, 4vw, 27px);
+  line-height: 1.3;
+  margin: 7px 0;
+}
+.workshop small,
+.workshop article p b {
+  color: #007065;
+  font-weight: 850;
+}
+.workshop p {
+  margin: 12px 0;
+}
+.workshop button {
+  cursor: pointer;
+  touch-action: manipulation;
+  font: bold 16px/1.3 system-ui;
+  color: #153248;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  min-height: 46px;
+  background: #deeeef;
+  width: 100%;
+}
+.workshop .lesson-next {
+  background: #086a62;
+  color: white;
+  margin-top: 10px;
+}
+.gate-box,
+.demo {
+  color: white;
+  background: #132f49;
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.gate-label,
+.gate-flow {
+  display: grid;
+  grid-template-columns: 38% 34% 28%;
+  align-items: center;
+}
+.gate-label {
+  font-size: 14px;
+  color: #a6dbed;
+  font-weight: 750;
+}
+.gate-flow > svg {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+.gate-flow button {
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 6px;
+  color: #fff;
+  background: #31536d;
+  margin: 6px 0;
+  padding: 7px;
+  font-size: clamp(13px, 2.6vw, 16px);
+}
+.gate-flow button b {
+  font-size: 17px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  background: #142f49;
+  color: white;
+}
+.gate-flow button[aria-pressed="true"],
+.demo b[data-on="true"] {
+  background: #53f3cf;
+  color: #132f49;
+}
+.gate-light {
+  font-size: 14px;
+}
+.gate-light b {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 5px;
+  width: 50px;
+  height: 50px;
+  background: #365970;
+  border: 3px solid #7f9db1;
+  border-radius: 50%;
+  font-size: 23px;
+}
+.gate-light[data-lit="1"] b {
+  color: #37280b;
+  background: #ffcd33;
+  border-color: #fff3bc;
+  box-shadow: 0 0 22px #ffb826aa;
+}
+.gate-log {
+  margin-bottom: 12px;
+}
+.gate-log,
+.demo > div {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.workshop .gate-log button {
+  width: auto;
+  flex: 1;
+  white-space: nowrap;
+  padding: 5px 2px;
+}
+.gate-log button,
+.demo b {
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-weight: 800;
+  background: #dce9ed;
+  font-size: clamp(13px, 3.1vw, 16px);
+}
+.gate-log button[aria-current="true"] {
+  background: #ffcf55;
+}
+.gate-tip {
+  font-size: 14px;
+  text-align: center;
+}
+.demo b {
+  background: #325573;
+  padding: 10px;
+}
+.demo button {
+  margin-top: 14px;
+  background: #ffca46;
+}
+.demo button:disabled {
+  opacity: 1;
+  color: white;
+  background: transparent;
+}
+.think {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.think button[aria-pressed="true"] {
+  background: #ffcf55;
+}
+.va-data {
+  border-spacing: 3px;
+  text-align: center;
+  font-size: clamp(13px, 2.5vw, 16px);
+  line-height: 1.3;
+}
+.va-data td {
+  min-width: clamp(29px, 8vw, 52px);
+  background: #30546c;
+  border-radius: 6px;
+  padding: 3px 5px;
+  font-weight: 800;
+}
+.va-data th {
+  text-align: right;
+  padding-right: 6px;
+}
+.va-data td[data-one="true"] {
+  background: #73f5da;
+  color: #122937;
+}
+.va-info > div {
+  max-width: 480px;
+}
+.va-info output {
+  display: block;
+  margin-top: 4px;
+}
+@media (max-height: 510px) {
+  .va-data {
+    font-size: 12px;
+    border-spacing: 1px;
+  }
+  .va-data td {
+    padding: 1px;
+  }
+  .va-info > div {
+    max-width: 45%;
+  }
+}
+.va-machine:has(.va-grid) {
+  overflow: auto;
+  min-height: 165px;
+}
+.va-grid:not(.pipe) {
+  max-width: 100%;
+  padding-inline: 8px;
+}
+@media (max-width: 480px) {
+  .va-grid:not(.pipe) {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .va-grid:not(.pipe) button {
+    flex: 1;
+    padding: 1px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .va-info > div {
+    width: 100%;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .nf-lab.variant .va-room {
+    grid-template: minmax(188px, 1fr) / 38% 62%;
+  }
+  .va-info {
+    align-content: center;
+  }
+  .va-info > div {
+    max-width: 100%;
+  }
+  .va-grid.pipe button {
+    height: 44px;
+  }
+}
