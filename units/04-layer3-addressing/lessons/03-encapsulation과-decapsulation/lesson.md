@@ -1,6 +1,14 @@
 ---
 id: u4-l13-encapsulation과-decapsulation
 title: '캡슐화와 역캡슐화: 보낼 때 감싸고 받을 때 풀기'
+anatomy:
+  - page: "캡슐화: 정보를 더해 전송 단위 만들기"
+    device: header-press
+    after_paragraph: 1
+  - page: "역캡슐화: 겉에서부터 정보를 처리하기"
+    device: frame-unpacker
+    after_paragraph: 2
+    replaces: [l13-decapsulation-order.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-13.md
 wiki_diagram: units/04-layer3-addressing/lessons/03-encapsulation과-decapsulation/assets/diagrams/lesson-13.svg
 page_metadata:
@@ -146,7 +154,7 @@ page_metadata:
       feedback: 다시 생각해 보세요. 본문에서 이 부분의 역할을 다시 확인해 보세요.
     - id: b
       text: 아니요. 캡슐화와 암호화는 다른 기능이에요
-      feedback: 맞아요. 아니요. 캡슐화와 암호화는 다른 기능이에요
+      feedback: 맞아요. 헤더를 붙여도 데이터가 자동으로 암호화되지는 않아요.
     - id: e
       text: 네, 라우터가 암호화해요
       feedback: 다시 생각해 보세요. 본문에서 이 부분의 역할을 다시 확인해 보세요.
@@ -523,8 +531,8 @@ additional_sources:
 
 | 받는 계층 | 확인하는 것 | 확인한 뒤 넘기는 것 |
 |---|---|---|
-| 링크 계층(L2) | 프레임 헤더와 FCS(오류 확인 값) | 프레임 바깥 정보를 처리하고 안의 IP 패킷을 넘긴다. |
-| 인터넷 계층(L3) | IP 헤더의 목적지 주소와 다음에 처리할 프로토콜 정보(TCP 등) | IP 패킷 바깥을 처리하고 TCP 세그먼트를 넘긴다. |
+| 링크 계층(L2) | 프레임 헤더와 FCS(오류 확인 값) | 프레임 헤더와 FCS를 처리한 뒤 안에 든 IP 패킷을 넘긴다. |
+| 인터넷 계층(L3) | IP 헤더의 목적지 주소와 다음에 처리할 프로토콜 정보(TCP 등) | IP 헤더를 처리한 뒤 패킷에 든 TCP 세그먼트를 넘긴다. |
 | 전송 계층(L4) | TCP 헤더의 포트 등 연결 정보 | 해당 통신에 속한 데이터를 받을 프로그램 쪽으로 전달한다. |
 
 FCS는 Ethernet 프레임의 비트가 구간에서 손상됐는지 확인하는 값이다. 손상된 프레임은 버려질 수 있지만, FCS가 내용을 고치거나 다시 보내 주지는 않는다. 각 계층은 자기 헤더를 처리하고 안쪽 단위를 다음 계층에 맡긴다. 링크 계층이 TCP 내용을 해석하거나 TCP가 프레임의 FCS를 확인하지는 않는다. 이처럼 수신 측에서 바깥 정보를 처리해 안쪽 데이터에 도달하는 과정을 **역캡슐화(Decapsulation)**라고 한다.
