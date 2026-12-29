@@ -3,6 +3,33 @@ id: u1-prerequisites
 title: 수강 전에 알고 있다고 가정하는 것들
 runtime_assets_dir: assets/animations
 quiz_file: lesson.quiz.yaml
+anatomy:
+  - page: 네트워크를 공부하는 이유와 필요한 바탕
+    device: bits
+    initial: 178
+    after_paragraph: 7
+    replaces: [l01-bits-bytes.svg]
+  - page: 논리 연산·마스크와 진법
+    device: mask
+    after_paragraph: 1
+    replaces: [l01-and-mask.svg]
+  - page: 논리 연산·마스크와 진법
+    device: hex
+    initial: 178
+    after_paragraph: 9
+    replaces: [l01-binary-hex.svg]
+  - page: 프로그램·프로세스와 OSI
+    device: processes
+    after_paragraph: 4
+    replaces: [l01-daily-recipe-pot.svg]
+  - page: User mode·Kernel mode와 버퍼
+    device: buffer
+    after_paragraph: 5
+    replaces: [l01-buffer-parcels.svg]
+  - page: 개념과 구현
+    device: delivery
+    after_paragraph: 1
+    replaces: [l01-daily-parcel-ways.svg]
 source:
   repository: course-network
   lesson_path: studio/wiki/oeweo-network/lesson-01.md
