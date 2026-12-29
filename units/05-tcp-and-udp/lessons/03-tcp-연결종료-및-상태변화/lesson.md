@@ -1,6 +1,15 @@
 ---
 id: u5-l27-tcp-연결종료-및-상태변화
 title: TCP 연결종료 및 상태변화
+anatomy:
+  - page: CLOSE_WAIT와 종료 지연
+    device: close-wait-queue
+    after_paragraph: 1
+    replaces: [l27-close-wait-tidy.svg]
+  - page: FIN과 ACK 순서로 종료 따라가기
+    device: fin-direction
+    after_paragraph: 4
+    replaces: [l27-fin-ack-steps.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-27.md
 wiki_diagram: units/05-tcp-and-udp/lessons/03-tcp-연결종료-및-상태변화/assets/diagrams/lesson-27.svg
 page_metadata:
@@ -822,7 +831,7 @@ FIN은 한 방향의 송신이 끝났음을 알린다. 따라서 상대가 FIN�
 
 ## FIN_WAIT 상태
 
-먼저 FIN을 보낸 쪽은 자기 FIN이 확인되고 상대의 송신도 끝날 때까지 기다린다. FIN을 보내면 FIN_WAIT_1에 들어간다. 상대가 ACK를 보내면 FIN_WAIT_2로 이동해, 상대편이 자기 FIN을 보낼 때까지 기다린다. 이름의 1과 2를 외우기보다 “내 FIN의 확인을 기다리는 단계”와 “상대 FIN을 기다리는 단계”로 읽으면 된다.
+먼저 FIN을 보낸 쪽은 자기 FIN이 확인되고 상대의 송신도 끝날 때까지 기다린다. FIN을 보내면 FIN_WAIT_1에 들어간다. 내 FIN에 대한 ACK를 받으면 FIN_WAIT_2로 이동해, 상대편이 자기 FIN을 보낼 때까지 기다린다. 이름의 1과 2를 외우기보다 “내 FIN의 확인을 기다리는 단계”와 “상대 FIN을 기다리는 단계”로 읽으면 된다.
 
 예를 들어 클라이언트가 FIN을 보내고 서버가 ACK를 돌려주어도, 서버 프로그램에 보낼 응답이 남았다면 서버는 그 데이터를 마저 보낼 수 있다. 그동안 클라이언트는 FIN_WAIT_2에서 기다린다. 서버가 보낼 일을 마치면 자기 FIN을 보내고, 클라이언트가 ACK를 보내면서 두 번째 방향의 종료도 진행된다.
 
@@ -918,7 +927,7 @@ TCP 표준은 이 대기 시간을 2 MSL(Maximum Segment Lifetime, 세그먼트�
 3. **서버도 FIN을 보낸다.** 보낼 일을 마친 서버가 자기 방향도 끝내겠다고 알리고 LAST_ACK에서 확인을 기다린다. 클라이언트는 서버의 FIN을 확인하고 TIME_WAIT에 들어간다.
 4. **클라이언트가 보낸 마지막 ACK를 서버가 받는다.** 서버는 종료를 마치고 CLOSED로 가며, 클라이언트는 TIME_WAIT 대기가 끝난 뒤 CLOSED로 정리된다.
 
-세 번째 단계에서 서버의 ACK와 FIN은 실제로 한 세그먼트에 함께 실릴 수도 있다. 네 단계는 양쪽 송신을 각각 끝내는 논리를 설명하는 기본 모형이다. 그림의 네 화살표만 외우기보다 “각자 자기 FIN을 보내고, 상대가 확인한다”는 원리를 잡자.
+서버가 보낼 일을 이미 마쳤다면 2단계의 ACK와 3단계의 FIN을 한 세그먼트에 함께 실어 보낼 수도 있다. 네 단계는 양쪽 송신을 각각 끝내는 논리를 설명하는 기본 모형이다. 그림의 네 화살표만 외우기보다 “각자 자기 FIN을 보내고, 상대가 확인한다”는 원리를 잡자.
 
 ### 이 Lesson에서 가져갈 것
 
