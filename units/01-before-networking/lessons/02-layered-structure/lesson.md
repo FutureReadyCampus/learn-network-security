@@ -1,6 +1,11 @@
 ---
 id: u1-layers
 title: Layer와 Layered 구조
+anatomy:
+  - page: 계층을 관계와 의존성으로 읽기
+    device: layers
+    after_paragraph: 12
+    replaces: [l02-layer-dependency.svg]
 source:
   repository: course-network
   lesson_path: studio/wiki/oeweo-network/lesson-02.md

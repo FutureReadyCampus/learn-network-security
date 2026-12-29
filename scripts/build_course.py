@@ -824,6 +824,36 @@ def reading_pages(path: Path, lesson_meta: dict, animation_assets: dict, *, prev
     return pages
 
 
+def attach_anatomy(pages: list[dict], metadata: dict, path: Path) -> None:
+    """Resolve reviewed page titles, keeping the original illustrations intact."""
+    figures = metadata.get("anatomy", [])
+    if not isinstance(figures, list):
+        raise ValueError(f"Expected an anatomy list in {path}")
+    for spec in figures:
+        if not isinstance(spec, dict) or set(spec) - {"page", "device", "initial", "after_paragraph", "replaces"}:
+            raise ValueError(f"Invalid anatomy fields in {path}")
+        matches = [page for page in pages if page["title"] == spec.get("page")]
+        if len(matches) != 1:
+            raise ValueError(f"Unknown or ambiguous anatomy page in {path}: {spec.get('page')}")
+        page = matches[0]
+        device = spec.get("device")
+        position = spec.get("after_paragraph")
+        original = spec.get("replaces", [])
+        html = page.get("html", "")
+        count = len(re.findall(r"<p(?: |>)", html)) if html else len(page["paragraphs"])
+        assets = {Path(i["src"]).name for i in page.get("illustrations", [])}
+        assets.update(Path(src).name for src in re.findall(r'<img [^>]*src="([^"]+)"', html))
+        previous = page.get("anatomy", [])
+        if (not isinstance(device, str) or not PAGE_ID_RE.fullmatch(device)
+                or type(position) is not int or not -1 <= position < count
+                or not isinstance(original, list) or any(not isinstance(name, str) or name not in assets for name in original)
+                or len(set(original)) != len(original)
+                or any(other["device"] == device or set(other.get("replaces", [])) & set(original) for other in previous)
+                or "initial" in spec and (type(spec["initial"]) is not int or not 0 <= spec["initial"] <= 255)):
+            raise ValueError(f"Invalid anatomy placement or input in {path}: {device}")
+        page.setdefault("anatomy", []).append({key: val for key, val in spec.items() if key != "page"})
+
+
 def build(source_revision: str = "local-draft", source_label: str = "local draft", course_file: Path | None = None, *, preview_answers: bool = False) -> dict:
     course_file = course_file or ROOT / "course.yaml"
     course_meta = yaml.safe_load(course_file.read_text(encoding="utf-8"))
@@ -870,6 +900,7 @@ def build(source_revision: str = "local-draft", source_label: str = "local draft
                 "explain": "",
                 "kind": "reading",
             }
+            attach_anatomy(lesson["pages"], lesson_meta, ROOT / lesson_path)
             lessons.append((unit_order[unit_config["id"]], order, lesson))
             page_ids.append((lesson["id"], *lesson_page_ids(ROOT / lesson_path)))
             exclusions.extend((lesson["id"], page["term_exclude"]) for page in lesson["pages"] if "term_exclude" in page)
