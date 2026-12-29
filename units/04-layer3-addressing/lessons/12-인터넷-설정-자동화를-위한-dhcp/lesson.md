@@ -1,6 +1,15 @@
 ---
 id: u4-l22-인터넷-설정-자동화를-위한-dhcp
 title: DHCP로 네트워크 설정을 자동으로 받기
+anatomy:
+  - page: 주소 풀에서 주소를 임대하고 사용 기간을 관리한다
+    device: lease-clock
+    after_paragraph: 2
+    replaces: [l22-address-pool-lease.svg]
+  - page: DORA 네 메시지가 주소를 요청하고 확정한다
+    device: dhcp-exchange
+    after_paragraph: 1
+    replaces: [l22-dora-messages.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-22.md
 additional_sources:
   - https://studio.futurereadycampus.com/course-network/wiki/oeweo-network/lesson-22.html
@@ -697,7 +706,7 @@ animations_dir: units/04-layer3-addressing/lessons/12-인터넷-설정-자동화
 
 DHCP에는 설정을 받으려는 **클라이언트**와 설정을 제공하는 **서버**가 있다. 클라이언트는 보통 내 컴퓨터의 운영체제 안에서 동작하고, 서버는 필요한 설정 정보를 준비해 두었다가 요청에 답한다. 집에서는 공유기가 DHCP 서버 역할을 함께 맡는 경우가 흔하지만, 서버는 특정한 모양의 장비를 뜻하지 않는다. 다른 네트워크에서는 전용 서버나 중앙 관리 시스템이 담당할 수 있다.
 
-서버가 알려 주는 대표적인 값은 네 가지다. **IP 주소**는 내 네트워크 인터페이스를 식별하고, **서브넷 마스크**는 어느 주소가 같은 네트워크에 있는지 구분하는 데 도움을 준다. **기본 게이트웨이**는 다른 네트워크로 나갈 때 패킷을 맡길 첫 번째 라우터이고, **DNS 서버 주소**는 도메인 이름에 대응하는 IP 주소를 알아볼 때 사용한다. [Unit 5 Lesson 2의 서브넷 경계](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/2/page/1), [Unit 5 Lesson 3의 브로드캐스트 범위](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/3/page/1)와 [Unit 4에서 본 라우터의 전달](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/1/page/7)를 다시 떠올리면, DHCP가 알려 주는 값이 각기 다른 일을 맡는다는 점이 보인다.
+서버가 알려 주는 대표적인 값은 네 가지다. **IP 주소**는 내 네트워크 인터페이스를 식별하고, **서브넷 마스크**는 어느 주소가 같은 네트워크에 있는지 구분하는 데 도움을 준다. **기본 게이트웨이**는 다른 네트워크로 나갈 때 패킷을 맡길 첫 번째 라우터이고, **DNS 서버 주소**는 도메인 이름에 대응하는 IP 주소를 알아볼 때 사용한다. [Unit 5 Lesson 2의 서브넷 경계](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/2/page/1), [Unit 5 Lesson 3의 브로드캐스트 범위](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/3/page/1)와 [Unit 4에서 본 라우터의 전달](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/1/page/7)을 다시 떠올리면, DHCP가 알려 주는 값이 각기 다른 일을 맡는다는 점이 보인다.
 
 DHCP는 IP 설정을 마련해 주는 응용 계층 프로토콜이며 UDP/IP를 이용해 클라이언트와 서버가 메시지를 주고받는다. 즉 DHCP가 직접 패킷을 목적지까지 운반하거나 도메인 이름을 IP 주소로 바꾸는 것은 아니다. DHCP는 그 통신을 시작할 수 있도록 필요한 설정을 전달한다.
 
@@ -725,7 +734,7 @@ DHCP 서버는 배정할 수 있는 주소들의 목록을 관리한다. 이를 
 
 네트워크에 처음 연결한 기기는 자기 IP 주소도 DHCP 서버의 주소도 모를 수 있다. 주소를 모르는 서버에게 바로 유니캐스트로 요청할 수 없으므로, 클라이언트는 **DHCP Discover** 메시지를 보낸다. IPv4 주소를 아직 받지 못한 DHCP 클라이언트는 출발지 IP에 `0.0.0.0`을 쓰고, IPv4 제한 브로드캐스트 주소 `255.255.255.255`로 메시지를 보낼 수 있다. 이때 이더넷 프레임의 목적지 MAC 주소도 `FF:FF:FF:FF:FF:FF` 브로드캐스트가 된다.
 
-[Unit 3 Lesson 3에서 본 브로드캐스트](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/3/lesson/3/page/1)처럼 액세스 스위치는 이 프레임을 같은 브로드캐스트 범위의 포트들로 전달한다. 여기서 IP 브로드캐스트 주소와 MAC 브로드캐스트 주소는 서로 다른 계층의 주소지만, Discover를 같은 LAN에 전달하는 과정에서 함께 사용될 수 있다. [Unit 5 Lesson 3의 비교표](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/3/page/1)를 떠올리면, IP의 목적지와 프레임의 목적지가 둘 다 브로드캐스트라고 불리는 이유를 구분할 수 있다.
+[Unit 3 Lesson 3에서 본 액세스 스위치](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/3/lesson/3/page/1)는 이 프레임을 같은 브로드캐스트 범위의 포트들로 전달한다. 여기서 IP 브로드캐스트 주소와 MAC 브로드캐스트 주소는 서로 다른 계층의 주소지만, Discover를 같은 LAN에 전달하는 과정에서 함께 사용될 수 있다. [Unit 5 Lesson 3의 비교표](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/3/page/1)를 떠올리면, IP의 목적지와 프레임의 목적지가 둘 다 브로드캐스트라고 불리는 이유를 구분할 수 있다.
 
 기본적으로 라우터는 이런 브로드캐스트를 다른 네트워크로 그대로 전달하지 않는다. 그래서 DHCP 서버가 같은 브로드캐스트 도메인에 있으면 바로 발견할 수 있지만, 다른 네트워크에 서버가 있다면 릴레이 기능이 필요하다. 다음 Page에서 주소가 확정되는 네 메시지를 살펴보고, 이어서 릴레이가 다른 네트워크의 서버에 요청을 전달하는 과정을 보자.
 

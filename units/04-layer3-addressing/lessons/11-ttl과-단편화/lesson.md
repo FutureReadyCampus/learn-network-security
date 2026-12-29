@@ -1,6 +1,15 @@
 ---
 id: u4-l21-ttl과-단편화
 title: "TTL과 단편화: 패킷의 이동 횟수와 크기 제한"
+anatomy:
+  - page: TTL은 패킷이 끝없이 돌지 않도록 한다
+    device: ttl-loop
+    after_paragraph: 1
+    replaces: [l21-ttl-countdown.svg]
+  - page: IPv4 단편화는 큰 패킷의 페이로드를 나누는 일이다
+    device: fragment-bench
+    after_paragraph: 1
+    replaces: [l21-fragmentation.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-21.md
 additional_sources:
   - https://studio.futurereadycampus.com/course-network/wiki/oeweo-network/lesson-21.html
@@ -681,7 +690,7 @@ TTL이 이동 횟수의 한도라면, **MTU(Maximum Transmission Unit)**는 한 
 
 **IPv4 단편화(Fragmentation)**는 MTU보다 큰 IPv4 패킷을 더 작은 IP 패킷 조각들로 나누는 일이다. 위 예에서 1,500바이트 패킷이 MTU 1,400바이트인 링크에 도착하면, IPv4 라우터는 단편화가 허용된 경우 원래 패킷의 페이로드를 여러 부분으로 나누고 각 부분에 새 IP 헤더를 붙여 보낼 수 있다.
 
-원래 패킷의 IP 헤더는 조각마다 반복해서 붙는다. 그 결과 각 조각의 전체 크기는 해당 링크의 MTU 안에 들어간다. 단편화가 금지된 패킷이라면 라우터가 임의로 나누지 않고 패킷을 폐기하며, 가능한 경우 출발지에 MTU 문제를 알린다. IP 헤더의 DF(Don't Fragment) 표시는 “조각내지 말라”는 뜻이다.
+각 조각의 IP 헤더에는 그 조각의 전체 길이와 원래 페이로드에서의 시작 위치가 기록된다. 라우터는 각 조각에 붙는 헤더까지 합쳐도 해당 링크의 MTU를 넘지 않도록 페이로드를 나눈다. 단편화가 금지된 패킷이라면 라우터가 임의로 나누지 않고 패킷을 폐기하며, 가능한 경우 출발지에 MTU 문제를 알린다. IP 헤더의 DF(Don't Fragment) 표시는 “조각내지 말라”는 뜻이다.
 
 여기서 나누는 대상은 **IP 패킷의 페이로드**다. Unit 4 Lesson 5에서 본 TCP 세그먼트 분할은 TCP가 바이트 흐름을 다루는 별도 작업이다. 두 경우 모두 ‘나눈다’고 말하지만, 계층과 단위가 다르다. [Unit 5 Lesson 1에서 본 Identification·Flags·Fragment Offset](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/5/lesson/1/page/4)은 IP 조각들이 같은 원래 패킷에 속하는지와 원래 데이터의 어느 부분인지 표시하는 칸이다. 이 Lesson에서는 역할만 연결하고 오프셋 계산은 요구하지 않는다.
 
