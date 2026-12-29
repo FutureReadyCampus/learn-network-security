@@ -1,6 +1,18 @@
 ---
 id: u8-tcp-ack-재전송과-window
 title: TCP의 ACK, 재전송과 Window
+anatomy:
+  - page: 확인 응답(ACK)은 다음 바이트 위치를 알린다
+    device: byte-receipt
+    after_paragraph: 2
+  - page: 확인되지 않은 데이터는 다시 전송한다
+    device: retry-timer
+    after_paragraph: 1
+    replaces: [l16-rto-resend.svg]
+  - page: 받을 공간이 0이면(Zero Window)
+    device: window-shutter
+    after_paragraph: 1
+    replaces: [l16-zero-window-pause.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-16.md
 wiki_diagram: units/08-tcp-udp-details/lessons/01-tcp-ack-재전송과-window/assets/diagrams/lesson-16.svg
 page_metadata:

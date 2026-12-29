@@ -1,6 +1,14 @@
 ---
 id: u5-l29-tcp-연결-이라는-착각
 title: 연결은 선이 아니라 장부다 — TCP '연결'이라는 착각
+anatomy:
+  - page: 재전송 타이머와 타임아웃
+    device: ack-delay
+    after_paragraph: 1
+  - page: 케이블 단절을 관찰하는 실험
+    device: cable-ledgers
+    after_paragraph: 1
+    replaces: [l29-buffer-cushion.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-29.md
 wiki_diagram: units/05-tcp-and-udp/lessons/05-tcp-연결-이라는-착각/assets/diagrams/lesson-29.svg
 page_metadata:
@@ -307,7 +315,7 @@ TCP 상태가 남아 있다고 상대 프로그램이 정상적으로 작업하�
 
 ## 재전송 타이머와 타임아웃
 
-송신한 데이터에 대한 확인 응답(ACK, Acknowledgement)이 오지 않으면 TCP는 재전송 여부를 판단한다. 이때 쓰는 시간 기준을 재전송 타임아웃(RTO, Retransmission Timeout)이라고 한다. 이를 위해 재전송 타이머를 두고, 타이머가 만료된 상황을 타임아웃이라고 부른다. 타임아웃이 발생하면 데이터를 다시 보낼 수 있다. 대기 시간은 왕초보가 외울 하나의 고정된 초 단위 숫자가 아니다. 왕복 시간(RTT, Round-Trip Time)의 측정과 프로토콜의 계산 규칙을 바탕으로 정하며, 확인이 계속 오지 않으면 다음 재시도까지의 간격을 늘릴 수 있다.
+송신한 데이터에 대한 확인 응답(ACK, Acknowledgement)이 오지 않으면 TCP는 재전송 여부를 판단한다. 이때 쓰는 시간 기준을 재전송 타임아웃(RTO, Retransmission Timeout)이라고 한다. 이를 위해 재전송 타이머를 두고, 타이머가 만료된 상황을 타임아웃이라고 부른다. 타임아웃이 발생하면 데이터를 다시 보낼 수 있다. 재전송까지 기다리는 시간은 상황에 따라 달라진다. 왕복 시간(RTT, Round-Trip Time)의 측정과 프로토콜의 계산 규칙을 바탕으로 정하며, 확인이 계속 오지 않으면 다음 재시도까지의 간격을 늘릴 수 있다.
 
 애니메이션의 간격 표시는 이런 증가를 보여 주는 개념 예시다. 실제 간격은 연결과 구현 조건에 따라 달라진다. 이 Lesson에서는 정확한 초 수나 RFC·SRTT·RTO의 계산식을 외우기보다, “확인이 없으면 타임아웃 뒤 다시 보내고 기다림을 조절한다”는 흐름을 잡는다.
 

@@ -1,6 +1,19 @@
 ---
 id: u5-l28-tcp-udp-헤더형식과-게임서버-특징
 title: TCP와 UDP 헤더는 무엇이 다르고, 게임은 왜 UDP를 쓸까?
+anatomy:
+  - page: 흐름 제어는 받는 쪽의 여유를 살핀다
+    device: buffer-pace
+    after_paragraph: 1
+    replaces: [l28-window-shrinks-to-zero.svg]
+  - page: 혼잡 제어는 네트워크 길의 붐빔을 살핀다
+    device: shared-path
+    after_paragraph: 2
+    replaces: [l28-flow-vs-congestion.svg]
+  - page: 게임에서는 최신 상태가 더 중요할 때 UDP가 어울린다
+    device: position-replay
+    after_paragraph: 2
+    replaces: [l28-udp-game-latest.svg, l28-lost-update-wait-or-latest.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-28.md
 wiki_diagram: units/05-tcp-and-udp/lessons/04-tcp-udp-헤더형식과-게임서버-특징/assets/diagrams/lesson-28.svg
 page_metadata:
