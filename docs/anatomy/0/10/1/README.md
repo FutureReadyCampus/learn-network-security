@@ -1,4 +1,4 @@
-# 브라우저는 요청을 받아 어떻게 화면을 만들까?
+# 브라우저는 서버의 응답을 받아 어떻게 화면을 만들까?
 
 [이슈 #547](https://github.com/FutureReadyCampus/learn-network-security/issues/547) · [이 Mac에서 체험](http://127.0.0.1:18748/review.html#0/10/1/1)
 
