@@ -1,0 +1,305 @@
+[
+  {
+    "id": "sim-01",
+    "title": "통신에 참여하는 두 PC",
+    "description": "호스트는 데이터를 보내거나 받는 기기예요. 스위치는 두 기기 사이에서 전달을 맡아요.",
+    "task": "PC B의 주소를 .30으로 바꾸고, B가 보낸 응답이 스위치에 도착한 순간을 찾으세요.",
+    "preset": "n01-hosts",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "peer"
+    ]
+  },
+  {
+    "id": "sim-02",
+    "title": "끊긴 연결 복구하기",
+    "description": "링크는 두 장치를 연결합니다. 연결을 끄면 주소가 맞아도 신호를 보낼 수 없어요.",
+    "task": "PC B의 주소가 .30인 새 환경에서 PC A의 연결을 복구하고 응답이 A에 도착한 순간을 찾으세요.",
+    "preset": "n02-link",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "link"
+    ]
+  },
+  {
+    "id": "sim-03",
+    "title": "요청과 응답 구분하기",
+    "description": "Ping은 ICMP라는 통신 규칙으로 확인 요청을 보내고 응답을 기다려요.",
+    "task": "요청을 두 번 보내고 두 번째 확인 응답이 PC A에 도착한 순간을 찾으세요.",
+    "preset": "n03-protocol",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "count"
+    ]
+  },
+  {
+    "id": "sim-04",
+    "title": "프레임의 목적지 MAC",
+    "description": "MAC은 같은 네트워크 안에서 프레임을 전달할 인터페이스를 구분해요.",
+    "task": "PC B의 네트워크 카드를 교체하고 새 MAC으로 보낸 요청이 B에 도착한 순간을 찾으세요.",
+    "preset": "n04-mac",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "card"
+    ]
+  },
+  {
+    "id": "sim-05",
+    "title": "스위치의 MAC 학습",
+    "description": "스위치는 프레임이 들어온 포트와 출발지 MAC을 짝지어 기록해요.",
+    "task": "PC B를 eth2에 옮기고 스위치가 B의 새 포트를 처음 기록한 순간을 찾으세요.",
+    "preset": "n05-switch",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "portB"
+    ]
+  },
+  {
+    "id": "sim-06",
+    "title": "라우터를 지나는 IP 패킷",
+    "description": "라우터가 새 프레임에 담아도, 주소 변환이 없으면 최종 목적지 IP는 그대로예요.",
+    "task": "서버 A의 IP를 .40으로 바꾸고 요청이 라우터에서 두 번째 스위치에 도착한 순간을 찾으세요.",
+    "preset": "n06-ip",
+    "scenario": "routed",
+    "commands": [
+      "ping -c 1 10.0.2.10"
+    ],
+    "controls": [
+      "server"
+    ]
+  },
+  {
+    "id": "sim-07",
+    "title": "서브넷 범위 바꾸기",
+    "description": "/24는 앞 24비트, /16은 앞 16비트가 같아야 같은 네트워크예요. 두 PC의 마스크를 함께 바꿔 봐요.",
+    "task": "PC B 주소를 10.0.2.20으로 바꾸세요. 라우터 없이 두 PC를 연결하고 응답이 PC A에 도착한 순간을 찾으세요.",
+    "preset": "n07-mask",
+    "scenario": "lan",
+    "commands": [
+      "ping-peer"
+    ],
+    "controls": [
+      "subnetPeer",
+      "prefix"
+    ]
+  },
+  {
+    "id": "sim-08",
+    "title": "기본 게이트웨이 선택",
+    "description": "다른 네트워크로 보내려면 먼저 같은 네트워크에 연결된 라우터의 주소가 필요해요.",
+    "task": "새 서버 .40까지 갈 수 있게 PC A의 게이트웨이를 설정하고 응답이 A에 도착한 순간을 찾으세요.",
+    "preset": "n08-gateway",
+    "scenario": "routed",
+    "commands": [
+      "ping -c 1 10.0.2.10"
+    ],
+    "controls": [
+      "gateway"
+    ]
+  },
+  {
+    "id": "sim-09",
+    "title": "다음 홉과 최종 목적지",
+    "description": "외부 서버에 보낼 때 IP 목적지는 서버지만 첫 프레임의 목적지 MAC은 라우터의 것이에요.",
+    "task": "외부 서버 주소를 .40으로 바꾸고 PC A가 보낸 요청이 라우터에 도착한 순간을 찾으세요.",
+    "preset": "n09-next-hop",
+    "scenario": "routed",
+    "commands": [
+      "ping -c 1 10.0.2.10"
+    ],
+    "controls": [
+      "server"
+    ]
+  },
+  {
+    "id": "sim-10",
+    "title": "ARP로 이웃 찾기",
+    "description": "ARP는 같은 네트워크의 IP에 대응하는 MAC을 알아내요. 통신 후에는 찾은 MAC을 캐시에 기록해요.",
+    "task": "빈 캐시에서 새 서버 .40으로 보내세요. PC A가 게이트웨이의 MAC을 알게 된 첫 ARP 응답을 찾으세요.",
+    "preset": "n10-arp",
+    "scenario": "routed",
+    "commands": [
+      "ping -c 1 10.0.2.10"
+    ],
+    "controls": [
+      "server"
+    ]
+  },
+  {
+    "id": "sim-11",
+    "title": "DHCP로 주소 받기",
+    "description": "DHCP 서버는 주소를 제안하고 PC가 요청한 주소를 승인해요. 승인 전후의 PC A 설정을 보세요.",
+    "task": "할당 시작 주소를 .120으로 옮기고 PC A가 그 주소를 확정한 순간을 찾으세요.",
+    "preset": "n11-dhcp",
+    "scenario": "dhcp",
+    "commands": [
+      "dhclient eth0",
+      "curl http://ai.test/"
+    ],
+    "controls": [
+      "lease"
+    ]
+  },
+  {
+    "id": "sim-12",
+    "title": "서버의 열린 포트",
+    "description": "포트 번호는 같은 서버 안의 서비스를 구분해요. 서버에 도달해도 해당 포트가 닫혀 있을 수 있어요.",
+    "task": "웹 서비스만 끈 뒤 80번 연결을 거절하는 RST가 PC A에 도착한 순간을 찾으세요.",
+    "preset": "n12-port",
+    "scenario": "routed",
+    "commands": [
+      "nc -z 10.0.2.10 80",
+      "nc -z 10.0.2.10 8000"
+    ],
+    "controls": [
+      "http_service"
+    ]
+  },
+  {
+    "id": "sim-13",
+    "title": "TCP 연결 수립",
+    "description": "클라이언트가 SYN을 보내면 서버가 SYN과 ACK를 함께 보내요. 클라이언트가 ACK로 확인합니다.",
+    "task": "새 서버 .40에 접속하고 PC A가 받은 SYN과 ACK가 함께 있는 응답을 찾으세요.",
+    "preset": "n13-tcp",
+    "scenario": "routed",
+    "commands": [
+      "curl -v http://10.0.2.10/"
+    ],
+    "controls": [
+      "server"
+    ]
+  },
+  {
+    "id": "sim-14",
+    "title": "UDP 데이터그램",
+    "description": "UDP는 TCP의 연결 수립 없이 데이터를 보냅니다. 수신 프로그램이 응답한다는 보장은 없어요.",
+    "task": "서버 주소를 .40으로 옮기고 7000번 포트의 UDP 데이터가 서버 A에 도착한 순간을 찾으세요.",
+    "preset": "n13-udp",
+    "scenario": "routed",
+    "commands": [
+      "nc -u -z 10.0.2.10 7000"
+    ],
+    "controls": [
+      "server"
+    ]
+  },
+  {
+    "id": "sim-15",
+    "title": "VLAN으로 구역 나누기",
+    "description": "VLAN은 스위치 하나를 여러 통신 구역으로 나눠요. 이 실습에는 구역 사이를 연결하는 라우터가 없어요.",
+    "task": "PC B를 다른 VLAN으로 옮기세요. 요청이 도착했지만 다른 구역으로 전달되지 않은 스위치 기록을 찾으세요.",
+    "preset": "n05-vlan",
+    "scenario": "lan",
+    "commands": [
+      "ping -c 1 10.0.1.20"
+    ],
+    "controls": [
+      "vlan"
+    ]
+  },
+  {
+    "id": "sim-16",
+    "title": "NAT 변환 전후 비교",
+    "description": "출발지 NAT는 라우터가 바깥으로 보낼 때 안쪽 IP를 라우터의 외부 IP로 바꿔요.",
+    "task": "NAT를 켜고 출발지가 198.51.100.1로 바뀐 첫 요청이 스위치 2에 도착한 순간을 찾으세요.",
+    "preset": "n13-nat",
+    "scenario": "nat",
+    "commands": [
+      "ping -c 1 198.51.100.10"
+    ],
+    "controls": [
+      "nat"
+    ]
+  },
+  {
+    "id": "sim-17",
+    "title": "DNS 응답 바꾸기",
+    "description": "A 레코드는 이름과 IPv4 주소를 연결해요. 브라우저는 받은 주소로 서버에 접속합니다.",
+    "task": "ai.test가 서버 B를 가리키게 바꾸고 HTTP 요청이 B에 도착한 순간을 찾으세요.",
+    "preset": "n14-dns",
+    "scenario": "routed",
+    "commands": [
+      "dig ai.test +short",
+      "curl -v http://ai.test/"
+    ],
+    "controls": [
+      "record"
+    ]
+  },
+  {
+    "id": "sim-18",
+    "title": "이름 조회 문제 해결",
+    "description": "이름으로만 실패하면 DNS 설정부터 확인해요. IP 주소로 직접 접속한 결과를 함께 비교하세요.",
+    "task": "DNS 설정이 잘못된 PC에서 새 서버 B를 이름으로 열고 DNS 응답이 PC에 도착한 순간을 찾으세요.",
+    "preset": "n15-dns-failure",
+    "scenario": "routed",
+    "commands": [
+      "curl http://ai.test/",
+      "curl http://10.0.2.10/"
+    ],
+    "controls": [
+      "dns_address"
+    ]
+  },
+  {
+    "id": "sim-19",
+    "title": "웹 서비스 문제 해결",
+    "description": "이름을 주소로 바꾸는 일과 웹 요청에 답하는 일은 별개예요. DNS가 정상이어도 웹이 멈출 수 있어요.",
+    "task": "주소가 .40인 서버 A의 웹 서비스를 복구하고 첫 HTTP 응답이 PC A에 도착한 순간을 찾으세요.",
+    "preset": "n15-service",
+    "scenario": "routed",
+    "commands": [
+      "dig ai.test +short",
+      "curl http://ai.test/",
+      "curl http://10.0.2.10/"
+    ],
+    "controls": [
+      "http_service"
+    ]
+  },
+  {
+    "id": "sim-20",
+    "title": "HTTP 요청과 응답",
+    "description": "웹 요청에는 서버가 보낼 자원의 경로가 있어요. 응답에는 처리 결과를 나타내는 상태 코드가 있어요.",
+    "task": "서버 B로 웹 요청을 보내고 서버 B가 보낸 HTTP 응답이 스위치 2에 도착한 순간을 찾으세요.",
+    "preset": "n16-http",
+    "scenario": "routed",
+    "commands": [
+      "curl -v http://ai.test/"
+    ],
+    "controls": [
+      "record"
+    ]
+  },
+  {
+    "id": "sim-21",
+    "title": "웹은 허용하고 관리 포트는 차단하기",
+    "description": "방화벽은 전송 규칙을 보고 특정 통신을 차단해요. 연결을 끊으면 웹까지 멈춰요.",
+    "task": "웹 응답은 유지하고 관리 포트만 차단하세요. 9000번 요청이 차단된 라우터 도착 기록을 찾으세요.",
+    "preset": "n20-firewall",
+    "scenario": "routed",
+    "commands": [
+      "curl http://ai.test/",
+      "nc -z 10.0.2.10 9000"
+    ],
+    "controls": [
+      "firewall",
+      "link"
+    ]
+  }
+]

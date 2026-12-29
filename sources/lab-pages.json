@@ -1,0 +1,118 @@
+{
+  "world-01": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p01-q01"
+  },
+  "world-02": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p02-q01"
+  },
+  "world-03": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p03-q06"
+  },
+  "world-04": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p04-q01"
+  },
+  "world-05": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p03-q06"
+  },
+  "world-06": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p04-q01"
+  },
+  "world-07": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p05-q01"
+  },
+  "world-08": {
+    "lesson": "u1-prerequisites",
+    "anchor": "u1-01-prerequisites-p05-q01"
+  },
+  "sim-01": {
+    "lesson": "u2-l06-host는-이렇게-외우자",
+    "anchor": "u2-l06-p01-q01"
+  },
+  "sim-02": {
+    "lesson": "u3-l09-l2-스위치에-대해서",
+    "anchor": "u3-02-p06-q01"
+  },
+  "sim-03": {
+    "lesson": "u1-networking",
+    "anchor": "u1-03-networking-concepts-p02-q01"
+  },
+  "sim-04": {
+    "lesson": "u3-l08-nic-l2-frame-lan-카드-그리고-mac-주소",
+    "anchor": "u3-01-p06-q01"
+  },
+  "sim-05": {
+    "lesson": "u3-l09-l2-스위치에-대해서",
+    "anchor": "u3-02-p04-q01"
+  },
+  "sim-06": {
+    "lesson": "u4-l12-l3-ip-packet으로-외워라",
+    "anchor": "u4-l12-p05-q01"
+  },
+  "sim-07": {
+    "lesson": "u4-l18-서브넷-마스크와-cidr",
+    "anchor": "u5-l02-p05-q01"
+  },
+  "sim-08": {
+    "lesson": "u4-l23-arp",
+    "anchor": "u6-l03-p04-q01"
+  },
+  "sim-09": {
+    "lesson": "u4-l23-arp",
+    "anchor": "u6-l03-p05-q01"
+  },
+  "sim-10": {
+    "lesson": "u4-l23-arp",
+    "anchor": "u6-l03-p09-q01"
+  },
+  "sim-11": {
+    "lesson": "u4-l22-인터넷-설정-자동화를-위한-dhcp",
+    "anchor": "u6-l02-p05-q01"
+  },
+  "sim-12": {
+    "lesson": "u5-l25-tcp와-udp-개요",
+    "anchor": "u7-l01-p07-q01"
+  },
+  "sim-13": {
+    "lesson": "u5-l26-tcp-연결과정",
+    "anchor": "u7-l02-p05-extra-easy-1"
+  },
+  "sim-14": {
+    "lesson": "u5-l25-tcp와-udp-개요",
+    "anchor": "u7-l01-p08-q01"
+  },
+  "sim-15": {
+    "lesson": "u3-l09-l2-스위치에-대해서",
+    "anchor": "u3-02-p08-q01"
+  },
+  "sim-16": {
+    "lesson": "u8-advanced-11-symmetric-nat-방식",
+    "anchor": "u12-l02-p03-q01"
+  },
+  "sim-17": {
+    "lesson": "u6-l31-한-번에-끝내는-dns",
+    "anchor": "u9-l01-p04-q01"
+  },
+  "sim-18": {
+    "lesson": "u6-l31-한-번에-끝내는-dns",
+    "anchor": "u9-l01-p07-q01"
+  },
+  "sim-19": {
+    "lesson": "u6-l34-굵고-짧게-살펴보는-http",
+    "anchor": "u9-l04-p09-q01"
+  },
+  "sim-20": {
+    "lesson": "u6-l34-굵고-짧게-살펴보는-http",
+    "anchor": "u9-l04-p03-q01"
+  },
+  "sim-21": {
+    "lesson": "advanced-stateful-firewall",
+    "anchor": "u15-l02-p01-q01"
+  }
+}
