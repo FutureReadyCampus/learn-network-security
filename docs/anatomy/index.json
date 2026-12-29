@@ -1228,7 +1228,7 @@
       {
         "count": 0,
         "title": "파일 하나가 오가는 전체 지도",
-        "reason": "앞에서 본 과정을 스스로 떠올리는 정리 활동 유지",
+        "reason": "파일이 오가는 큰 흐름을 먼저 읽고 4쪽과 7쪽에서 대기와 포장 해제를 각각 실험",
         "target": false,
         "figures": 4,
         "existing": [
@@ -5142,7 +5142,7 @@
       {
         "count": 0,
         "title": "목표와 전체 지도",
-        "reason": "앞에서 본 과정을 스스로 떠올리는 정리 활동 유지",
+        "reason": "접근 권한 관리 실습의 목표와 작업 순서를 먼저 파악",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5152,7 +5152,7 @@
       {
         "count": 0,
         "title": "먼저 알아 둘 말",
-        "reason": "이 수업의 P6에서 조작하며 확인하고 이 페이지는 본문과 예시에 집중",
+        "reason": "작업을 시작하기 전에 찾아볼 용어를 소개하는 쪽",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5172,7 +5172,7 @@
       {
         "count": 0,
         "title": "자기소개 두 문장으로 시작하기",
-        "reason": "실제 작업 환경에서 확인할 절차",
+        "reason": "본인을 소개하는 두 문장을 직접 작성",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5182,7 +5182,7 @@
       {
         "count": 0,
         "title": "Jekyll이 뭔가요?",
-        "reason": "이 수업의 P6에서 조작하며 확인하고 이 페이지는 본문과 예시에 집중",
+        "reason": "Jekyll이 글을 웹페이지로 만드는 역할을 알아보고 7~9쪽에서 자신의 사이트로 결과 확인",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5223,7 +5223,7 @@
       {
         "count": 0,
         "title": "첫 화면 확인하고 막힐 때",
-        "reason": "이 수업의 P6에서 조작하며 확인하고 이 페이지는 본문과 예시에 집중",
+        "reason": "배포한 사이트와 오류 메시지를 직접 확인",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5243,7 +5243,7 @@
       {
         "count": 0,
         "title": "고민하고 공유하기",
-        "reason": "실제 작업 환경에서 확인할 절차",
+        "reason": "실습 과정에서 내린 선택과 근거를 스스로 정리",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5253,7 +5253,7 @@
       {
         "count": 0,
         "title": "공개 전 점검",
-        "reason": "실제 작업 환경에서 확인할 절차",
+        "reason": "본인이 공개할 파일과 글을 직접 점검",
         "target": false,
         "figures": 1,
         "existing": [
@@ -5263,7 +5263,7 @@
       {
         "count": 0,
         "title": "블로그 초안 준비",
-        "reason": "실제 작업 환경에서 확인할 절차",
+        "reason": "직접 실행한 결과를 바탕으로 글의 초안을 준비",
         "target": false,
         "figures": 0,
         "existing": []
@@ -9398,7 +9398,7 @@
       {
         "count": 0,
         "title": "목표: 상황별 원인과 해결 정리",
-        "reason": "앞에서 본 과정을 스스로 떠올리는 정리 활동 유지",
+        "reason": "원인과 해결 방법을 구분하는 목표를 살펴보고 3쪽에서 일곱 가지 사례에 적용",
         "target": false,
         "figures": 1,
         "existing": [
@@ -9448,7 +9448,7 @@
       {
         "count": 0,
         "title": "핵심 실습 결과 확인",
-        "reason": "이 수업의 P3에서 조작하며 확인하고 이 페이지는 본문과 예시에 집중",
+        "reason": "직접 얻은 결과와 기대한 결과를 대조",
         "target": false,
         "figures": 1,
         "existing": [
@@ -9458,7 +9458,7 @@
       {
         "count": 0,
         "title": "실습 코드 저장소 반영",
-        "reason": "독립적으로 코드를 작성하고 실행 결과를 확인하는 단계",
+        "reason": "실제로 작성한 코드를 본인 저장소에 반영",
         "target": false,
         "figures": 1,
         "existing": [
@@ -9587,7 +9587,7 @@
       {
         "count": 0,
         "title": "목표와 전체 지도",
-        "reason": "앞에서 본 과정을 스스로 떠올리는 정리 활동 유지",
+        "reason": "알림이 들어온 뒤 어떤 순서로 대응할지 살펴보고 2쪽에서 실제 입력 항목을 대조",
         "target": false,
         "figures": 1,
         "existing": [

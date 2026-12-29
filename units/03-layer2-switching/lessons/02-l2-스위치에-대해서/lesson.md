@@ -1,6 +1,18 @@
 ---
 id: u3-l09-l2-스위치에-대해서
 title: L2 스위치는 MAC 주소로 프레임을 전달한다
+anatomy:
+  - page: VLAN · 한 대의 스위치를 여러 LAN처럼 나누기
+    device: vlan-panel
+    after_paragraph: 2
+  - page: 스위치는 VLAN 안에서 출발지 MAC과 포트를 기억한다
+    device: mac-recorder
+    after_paragraph: 5
+    replaces: [l09-mac-learning.svg]
+  - page: 목적지를 모르면 같은 VLAN 안에 퍼뜨린다
+    device: unicast-fanout
+    after_paragraph: 1
+    replaces: [l09-unknown-flooding.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-09.md
 wiki_diagram: units/03-layer2-switching/lessons/02-l2-스위치에-대해서/assets/diagrams/lesson-09.svg
 page_metadata:
@@ -785,7 +797,7 @@ page_metadata:
     choices:
     - id: a
       text: 업링크 (Uplink)
-      feedback: 다시 생각해 보세요. 페이지에서 설명한 역할을 떠올려 보세요.
+      feedback: 맞아요. 액세스 스위치에서 상위 장비로 이어지는 연결을 업링크라고 합니다. Link up은 연결이 성립한 상태를 말합니다.
     - id: b
       text: VLAN
       feedback: VLAN은 네트워크 그룹을 나누는 설정입니다.
@@ -1085,7 +1097,7 @@ VLAN은 **Virtual LAN**의 줄임말입니다. Virtual은 여기서 “실제로
 | VLAN 10 | 포트 1~4 | 교사용 PC와 프린터 |
 | VLAN 20 | 포트 5~8 | 학생용 PC |
 
-스위치와 케이블은 하나의 물리 장비를 함께 쓰지만, VLAN 10과 VLAN 20은 서로 다른 논리적 LAN입니다. 같은 VLAN 안의 장치는 L2 스위치를 통해 프레임을 주고받을 수 있습니다. 다른 VLAN의 장치는 스위치가 프레임을 직접 이어 주지 않습니다. 서로 통신하려면 네트워크 사이의 길을 정하는 라우터가 필요하며, 라우팅 기능을 갖춘 L3 스위치도 그 역할을 할 수 있습니다.
+교사용 PC와 학생용 PC는 스위치 한 대를 함께 쓰지만, VLAN 10과 VLAN 20은 서로 다른 논리적 LAN입니다. 같은 VLAN 안의 장치는 L2 스위치를 통해 프레임을 주고받을 수 있습니다. 다른 VLAN의 장치는 스위치가 프레임을 직접 이어 주지 않습니다. 서로 통신하려면 네트워크 사이의 길을 정하는 라우터가 필요하며, 라우팅 기능을 갖춘 L3 스위치도 그 역할을 할 수 있습니다.
 
 VLAN 번호는 그룹을 구분하는 이름표입니다. 예시의 10과 20은 VLAN ID일 뿐, IP 주소나 속도 또는 우선순위를 뜻하지 않습니다. 지금은 VLAN을 “하나의 실제 스위치 안에서 포트를 그룹별로 나눈 논리적 LAN”으로 기억하면 충분합니다.
 
@@ -1100,7 +1112,7 @@ VLAN 번호는 그룹을 구분하는 이름표입니다. 예시의 10과 20은 
 ## 스위치는 VLAN 안에서 출발지 MAC과 포트를 기억한다
 <!-- learn-page-id: mac-table-learning -->
 
-VLAN 10에 속한 스위치 3번 포트에 PC-A(MAC 주소 `02:00:00:00:00:0A`)가 연결되어 있다고 해 봅시다. PC-A가 프레임을 보내면 스위치는 프레임의 **출발지 MAC 주소**, 프레임이 들어온 포트, 그리고 VLAN 번호를 함께 기록합니다. 스위치 안에는 이런 관계를 모아 둔 MAC 주소 테이블이 있습니다. 쉽게 말해 “VLAN 10의 이 주소 장치는 3번 포트에서 보였다”는 메모입니다.
+VLAN 10에 속한 스위치 3번 포트에 PC-A(MAC 주소 `02:00:00:00:00:0A`)가 연결되어 있다고 해 봅시다. PC-A가 프레임을 보내면 스위치는 프레임의 **출발지 MAC 주소**, 프레임이 들어온 포트, 그리고 VLAN 번호를 함께 기록합니다. 스위치 안에는 이런 관계를 모아 둔 MAC 주소 테이블이 있습니다. 쉽게 말해 “VLAN 10에서 이 MAC 주소를 쓰는 장치가 3번 포트로 프레임을 보냈다”는 메모입니다.
 
 이 예에서는 MAC 주소와 VLAN, 들어온 포트를 다음처럼 한 줄로 기록합니다.
 
@@ -1150,7 +1162,7 @@ PC-A와 PC-B가 모두 VLAN 10에 있고, PC-A가 PC-B 한 대를 목적지로 �
 ## 목적지를 모르면 같은 VLAN 안에 퍼뜨린다
 <!-- learn-page-id: flooding-definition -->
 
-PC-A가 한 대의 PC-B를 목적지로 프레임을 보냈는데 PC-B가 아직 프레임을 보내지 않았다면, 스위치는 PC-B의 MAC 주소가 어느 포트에 있는지 모를 수 있습니다. 목적지가 한 장치로 지정된 프레임을 유니캐스트라고 하며, 그 MAC 주소를 테이블에서 찾지 못하면 알 수 없는 유니캐스트(Unknown unicast)라고 합니다. 이때 스위치는 프레임이 들어온 VLAN의 전달 가능한 포트들로 프레임을 복사해 보내는 플러딩(Flooding)을 합니다. 프레임이 들어온 포트는 제외합니다.
+PC-A가 PC-B 한 대를 목적지로 지정해 프레임을 보냈는데 PC-B가 아직 프레임을 보내지 않았다면, 스위치는 PC-B의 MAC 주소가 어느 포트에 있는지 모를 수 있습니다. 목적지가 한 장치로 지정된 프레임을 유니캐스트라고 하며, 그 MAC 주소를 테이블에서 찾지 못하면 알 수 없는 유니캐스트(Unknown unicast)라고 합니다. 이때 스위치는 프레임이 들어온 VLAN의 전달 가능한 포트들로 프레임을 복사해 보내는 플러딩(Flooding)을 합니다. 프레임이 들어온 포트는 제외합니다.
 
 예를 들어 VLAN 10의 PC-A가 PC-B에게 처음 프레임을 보내면, 프레임은 VLAN 10의 다른 연결 포트들로만 퍼지고 VLAN 20 포트에는 가지 않습니다. 복사본을 받은 다른 장치들은 목적지 MAC 주소를 확인합니다. 이 프레임의 목적지인 PC-B만 받아들이고, 다른 장치는 보통 자기 주소와 맞지 않는 프레임을 처리하지 않습니다.
 
