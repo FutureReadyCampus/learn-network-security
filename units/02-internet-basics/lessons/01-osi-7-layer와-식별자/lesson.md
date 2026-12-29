@@ -1,6 +1,14 @@
 ---
 id: u2-l05-osi-7-layer와-식별자
 title: 택배 한 상자가 도착하기까지
+anatomy:
+  - page: 상자에는 여러 안내가 붙어요
+    device: parcel-sorter
+    after_paragraph: 0
+    replaces: [l05-parcel-labels.svg]
+  - page: 집 앞에 도착한 다음
+    device: parcel-reception
+    after_paragraph: 0
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-05.md
 wiki_diagram: units/02-internet-basics/lessons/01-osi-7-layer와-식별자/assets/diagrams/lesson-05.svg
 page_groups:
@@ -381,7 +389,7 @@ animations_dir: units/02-internet-basics/lessons/01-osi-7-layer와-식별자/ass
 ## 상자에는 여러 안내가 붙어요
 <!-- learn-page-id: u2l1-address-labels -->
 
-상자가 목적지까지 가려면 안내가 하나만으로는 부족할 수 있습니다. 건물 주소는 어느 집까지 갈지, 출입구 표시는 어느 문으로 들어갈지, 받는 사람 이름은 건물 안에서 누구에게 건넬지를 알려 줍니다. 먼저 어느 동네와 어느 건물로 가야 하는지 알아야 하고, 도착한 뒤에는 어느 출입구와 받을 사람인지 확인해야 합니다. 이 정보들은 서로 다른 질문에 답합니다.
+상자가 목적지까지 가려면 안내 하나로는 부족할 수 있습니다. 건물 주소는 어느 집까지 갈지, 출입구 표시는 어느 문으로 들어갈지, 받는 사람 이름은 건물 안에서 누구에게 건넬지를 알려 줍니다. 먼저 어느 동네와 어느 건물로 가야 하는지 알아야 하고, 도착한 뒤에는 어느 출입구로 들어가서 누구에게 건넬지 확인해야 합니다. 이 정보들은 서로 다른 질문에 답합니다.
 
 건물 주소는 “어느 집까지 가져갈까?”에 답합니다. 출입구 표시는 “그 집의 어느 문으로 들어갈까?”를 알려 줍니다. 받는 사람 이름이나 방 번호는 “그 안에서 누구에게 건넬까?”를 알려 줍니다. 네트워크에서 데이터를 받을 장치를 가리키는 주소를 IP 주소라고 합니다. 라우터는 목적지 IP 주소를 보고 어느 네트워크 방향으로 보낼지 정합니다. 택배의 집 주소처럼 먼저 목적지를 찾는 정보라고 생각하면 됩니다.
 

@@ -1,6 +1,15 @@
 ---
 id: u2-l06-host는-이렇게-외우자
 title: 통신에 참여하는 기기와 역할 구분하기
+anatomy:
+  - page: 클라이언트(Client)와 서버(Server) · 요청하는 쪽과 응답하는 쪽
+    device: request-roles
+    after_paragraph: 0
+    replaces: [l06-client-server.svg]
+  - page: 라우터(Router) · 네트워크 사이에서 다음 방향을 고르는 장비
+    device: router-outlets
+    after_paragraph: 0
+    replaces: [l06-router-next-hop.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-06.md
 wiki_diagram: units/02-internet-basics/lessons/02-host는-이렇게-외우자/assets/diagrams/lesson-06.svg
 page_metadata:

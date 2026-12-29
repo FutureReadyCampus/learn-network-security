@@ -1,6 +1,15 @@
 ---
 id: u2-l07-스위치가-하는-일과-비용
 title: '패킷 전달과 라우팅: 다음 방향 정하기'
+anatomy:
+  - page: 라우터(Router)와 라우팅 테이블(routing table)
+    device: route-selector
+    after_paragraph: 8
+    replaces: [l07-packet-routing-table.svg]
+  - page: 메트릭(Metric) · 경로의 비용
+    device: metric-meters
+    after_paragraph: 1
+    replaces: [l07-metric-compare.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-07.md
 wiki_diagram: units/02-internet-basics/lessons/03-스위치가-하는-일과-비용/assets/diagrams/lesson-07.svg
 page_metadata:
@@ -612,7 +621,7 @@ L3(Layer 3)에서는 IP 주소(Internet Protocol address)를 기준으로 네트
 
 브라우저가 웹 사이트를 요청하는 한 장면에도 여러 계층의 주소가 함께 쓰입니다. 같은 LAN(Local Area Network) 안에서 프레임을 전달할 때는 MAC 주소가 필요하고, 다른 네트워크에 있는 서버를 찾을 때는 IP 주소가 필요합니다. 서버 컴퓨터 안에서 어떤 웹 서비스에 데이터를 전달할지 정할 때는 포트 번호가 쓰일 수 있습니다. L7 장비는 요청의 호스트 이름이나 경로를 읽어 여러 웹 서버 중 어디로 보낼지 결정할 수 있습니다.
 
-이렇게 보면 L2, L3, L4, L7은 서로 경쟁하는 주소가 아닙니다. 각각 다른 구간에서 다른 대상을 구분하는 정보입니다. 웹 요청이 전달되는 동안 서로 다른 장비가 자신이 맡은 계층의 정보를 읽습니다. **복습 질문:** 목적지 MAC을 보는 장비는 몇 계층일까요? IP는 L3, 포트 번호는 L4, HTTP 정보는 L7이라고 답할 수 있으면 됩니다.
+L2, L3, L4, L7은 통신 기능을 나눈 계층입니다. 계층마다 어떤 정보를 보고 무엇을 구분하는지가 다릅니다. 웹 요청이 전달되는 동안 서로 다른 장비가 자신이 맡은 계층의 정보를 읽습니다. **복습 질문:** 목적지 MAC을 보는 장비는 몇 계층일까요? 목적지 MAC 주소는 L2, IP 주소는 L3, 포트 번호는 L4, HTTP 정보는 L7에서 확인합니다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -674,6 +683,6 @@ macOS에서는 `netstat -rn`, Linux에서는 `ip route`로도 경로 정보를 �
 
 ### 이 Lesson에서 가져갈 것
 
-- **기억하기 (Recall):** 패킷은 목적지, 라우터는 다음 갈림길, 테이블은 방향 정보에 대응한다.
+- **기억하기 (Recall):** 도로에 비유하면 패킷은 목적지로 가는 자동차, 라우터는 갈림길, 라우팅 테이블은 이정표에 해당한다.
 - **적용하기 (Apply):** 패킷이 라우터에 도착한 뒤 경로와 metric을 참고해 전달되는 흐름을 말한다.
 - **찾아보기 (Lookup):** 실제 명령으로 경로를 확인하려면 앞 Page의 OS별 예시를 참조한다.
