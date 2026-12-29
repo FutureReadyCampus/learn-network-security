@@ -1,6 +1,19 @@
 ---
 id: u6-l33-url과-uri
 title: '웹 주소를 읽는 법: URI와 URL'
+anatomy:
+  - page: 주소는 구분 기호를 따라 여러 부분으로 읽는다
+    device: url-sorter
+    after_paragraph: 2
+    replaces: [l33-uri-parts.svg, l33-url-part-split.svg]
+  - page: 절대 경로는 기준점부터, 상대 경로는 현재 위치부터 쓴다
+    device: path-shelves
+    after_paragraph: 2
+    replaces: [l33-relative-absolute-path.svg]
+  - page: Fragment는 문서 안에서 보여 줄 위치를 가리킬 수 있다
+    device: fragment-scroll
+    after_paragraph: 2
+    replaces: [l33-fragment-in-page.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-33.md
 wiki_diagram: units/06-web-fundamentals/lessons/03-url과-uri/assets/diagrams/lesson-33.svg
 page_metadata:

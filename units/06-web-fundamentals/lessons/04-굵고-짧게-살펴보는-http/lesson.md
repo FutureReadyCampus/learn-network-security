@@ -1,6 +1,15 @@
 ---
 id: u6-l34-굵고-짧게-살펴보는-http
 title: 'HTTP 요청과 응답은 어떻게 오갈까?'
+anatomy:
+  - page: 요청과 응답은 첫 줄과 헤더, 본문으로 읽는다
+    device: http-printer
+    after_paragraph: 6
+    replaces: [l34-message-parts.svg]
+  - page: 상태 코드는 서버가 요청을 어떻게 처리했는지 보여 준다
+    device: http-verdict
+    after_paragraph: 1
+    replaces: [l34-status-codes.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-34.md
 wiki_diagram: units/06-web-fundamentals/lessons/04-굵고-짧게-살펴보는-http/assets/diagrams/lesson-34.svg
 page_metadata:
