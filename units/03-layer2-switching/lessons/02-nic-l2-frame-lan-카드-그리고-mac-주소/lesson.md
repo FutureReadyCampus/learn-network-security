@@ -1,6 +1,18 @@
 ---
 id: u3-l08-nic-l2-frame-lan-카드-그리고-mac-주소
 title: 네트워크 연결 지점과 MAC 주소, 프레임
+anatomy:
+  - page: MAC 주소 · NIC의 식별자
+    device: interface-tags
+    after_paragraph: 3
+  - page: Ethernet 프레임에는 얼마까지 담을 수 있을까?
+    device: frame-loader
+    after_paragraph: 3
+    replaces: [l08-frame-size.svg]
+  - page: bps와 바이트 단위 구별
+    device: transfer-tank
+    after_paragraph: 2
+    replaces: [l08-bit-vs-byte-speed.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-08.md
 wiki_diagram: units/03-layer2-switching/lessons/02-nic-l2-frame-lan-카드-그리고-mac-주소/assets/diagrams/lesson-08.svg
 page_metadata:
@@ -860,7 +872,7 @@ animations_dir: units/03-layer2-switching/lessons/02-nic-l2-frame-lan-카드-그
 
 예를 들어 노트북에는 Wi-Fi NIC가 기본으로 들어 있고, USB 유선 어댑터를 꽂으면 유선 이더넷(Ethernet) 연결 지점이 하나 더 생길 수 있습니다. 무선 쪽은 무선 신호를 중계하는 액세스 포인트(보통 가정용 공유기에 함께 들어 있음)에 연결하고, 유선 쪽에는 랜 케이블을 꽂습니다. 노트북 한 대가 두 연결 지점을 가진 셈입니다. 집의 문과 달리 Wi-Fi 인터페이스에는 케이블을 꽂는 구멍이 없지만, 네트워크와 이어지는 연결이므로 인터페이스 하나로 셉니다.
 
-여기서 ‘포트’라는 말을 만나면 문맥을 살펴야 합니다. 컴퓨터 옆의 Ethernet 케이블 구멍도 일상적으로 포트라고 부르지만, 나중에 배울 TCP/UDP 포트 번호는 프로그램의 통신 통로를 구분하는 번호입니다. 구멍과 번호는 서로 다른 개념입니다. 또 서버를 제공하는 서비스도 ‘호스트’라 부르는 경우가 있지만, 이 Lesson에서는 네트워크에 연결된 장치 한 대라는 뜻으로 사용합니다.
+여기서 ‘포트’라는 말을 만나면 문맥을 살펴야 합니다. 컴퓨터 옆의 Ethernet 케이블 구멍도 일상적으로 포트라고 부르지만, 나중에 배울 TCP/UDP 포트 번호는 프로그램의 통신 통로를 구분하는 번호입니다. 구멍과 번호는 서로 다른 개념입니다. 웹사이트를 운영할 서버 공간을 제공하는 업체를 ‘호스트’라고 부르기도 합니다. 이 Lesson에서 호스트는 네트워크에 연결된 장치 한 대를 가리킵니다.
 
 ### 이 Lesson에서 가져갈 것
 
