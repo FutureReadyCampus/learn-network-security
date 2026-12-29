@@ -40,3 +40,5 @@
 [기존 교재 화면](window-shutter-before.png)
 
 ![window-shutter](window-shutter.png)
+
+[세 장치의 단계별 결과와 가상 학습자 화면](retry.md)
