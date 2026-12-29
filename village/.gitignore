@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.venv/
+course.json
+public/network-assets/
+public/licenses/*.txt
+!public/licenses/netsim.txt
