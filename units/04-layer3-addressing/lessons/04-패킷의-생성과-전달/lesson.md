@@ -1,6 +1,15 @@
 ---
 id: u4-l14-패킷의-생성과-전달
 title: 패킷은 어떻게 목적지 프로그램까지 전달될까?
+anatomy:
+  - page: "기본 게이트웨이는 다른 네트워크로 나가는 첫 라우터다"
+    device: gateway-frame
+    after_paragraph: 3
+    replaces: [l14-process-host-gateway.svg]
+  - page: "소켓은 프로그램과 운영체제를 잇는 통신 창구다"
+    device: socket-inbox
+    after_paragraph: 2
+    replaces: [l14-socket-window.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-14.md
 wiki_diagram: units/04-layer3-addressing/lessons/04-패킷의-생성과-전달/assets/diagrams/lesson-14.svg
 page_metadata:
