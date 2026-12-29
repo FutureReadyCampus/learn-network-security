@@ -1,6 +1,15 @@
 ---
 id: u4-l23-arp
 title: ARP
+anatomy:
+  - page: Gateway의 MAC이 필요한 이유
+    device: arp-next-hop
+    after_paragraph: 0
+    replaces: [l23-gateway-mac-needed.svg]
+  - page: ARP Cache에 남기는 정보
+    device: arp-cache-tray
+    after_paragraph: 0
+    replaces: [l23-arp-cache.svg]
 source_wiki: https://github.com/physical-spark/course-network/blob/d1b650e39cb0fd01f4b67adb76926172dbd517c9/studio/wiki/oeweo-network/lesson-23.md
 additional_sources:
   - https://studio.futurereadycampus.com/course-network/wiki/oeweo-network/lesson-23.html
@@ -803,6 +812,8 @@ animations_dir: units/04-layer3-addressing/lessons/13-arp/assets/animations
 
 IP 주소와 MAC 주소는 같은 장치에 설정되어 함께 쓰이지만, 역할과 바뀌는 조건은 다르다. IP 주소는 네트워크 설정이나 이동에 따라 달라질 수 있고, MAC 주소는 네트워크 인터페이스(NIC)에 연결된 식별자다. 실제 프레임을 보낼 때는 IP 주소만으로는 부족하다. 지금 연결된 L2 링크에서 어느 인터페이스에 프레임을 건넬지도 알아야 한다.
 
+예를 들어 노트북이 같은 LAN에 있는 프린터의 IP 주소만 안다고 하자. 노트북은 ARP로 같은 LAN에 “이 IP 주소를 쓰는 장치의 MAC 주소는 무엇인가요?”라고 묻는다. 프린터가 응답하면 노트북은 그 MAC 주소로 프레임을 보낼 수 있다.
+
 ### 이 Lesson에서 가져갈 것
 
 - **기억하기 (Recall):** IP 주소는 설정에 따라 바뀔 수 있고 MAC은 인터페이스 식별에 쓰인다.
@@ -842,7 +853,7 @@ ARP(Address Resolution Protocol)는 같은 LAN에서 목적지 IPv4 주소에 �
 
 ## 브로드캐스트로 MAC 질의
 
-PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는 호스트’를 찾는다. 다른 호스트들은 그 주소의 주인이 아니므로 응답하지 않는다. 해당 IP 주소를 사용하는 게이트웨이는 자신을 찾는 요청이라는 사실을 알 수 있다. [Unit 3 Lesson 3의 브로드캐스트 범위](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/3/lesson/3/page/1)를 떠올리자. 이 요청은 같은 LAN의 Ethernet 방송이며, 외부 서버까지 IP 패킷을 방송하는 과정은 아니다.
+PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는 호스트’를 찾는다. 다른 호스트들은 그 주소의 주인이 아니므로 응답하지 않는다. 해당 IP 주소를 사용하는 게이트웨이는 자신을 찾는 요청이라는 사실을 알 수 있다. [Unit 3 Lesson 3에서 본 액세스 스위치](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/3/lesson/3/page/1)는 이 요청을 받은 포트를 제외하고 같은 VLAN의 다른 포트로 전달한다. 이 요청은 같은 LAN의 Ethernet 방송이며, 외부 서버까지 IP 패킷을 방송하는 과정은 아니다.
 
 ### 이 Lesson에서 가져갈 것
 
@@ -864,6 +875,8 @@ PC는 ARP Request를 브로드캐스트로 보내 ‘192.168.0.1을 사용하는
 
 IP 패킷의 출발지는 PC인 192.168.0.100, 목적지는 외부 사이트를 가정한 3.3.3.3이다. 이를 담은 Ethernet 프레임의 출발지 MAC은 PC의 NIC 주소, 목적지 MAC은 게이트웨이의 주소다. IP 목적지는 “최종적으로 누구에게 보낼까?”, 프레임의 목적지 MAC은 “이번 LAN에서 누구에게 맡길까?”에 답한다. [Unit 4 Lesson 1의 주소 역할 설명](https://futurereadycampus.github.io/learn-network-security/m2-network/unit/4/lesson/1/page/1)과 이어서 기억하자. 프레임은 먼저 게이트웨이에 전달하고, 게이트웨이가 IP 헤더의 목적지를 보고 다음 경로로 라우팅한다.
 
+PC는 ARP로 알아낸 IP 주소와 MAC 주소의 짝을 ARP 캐시에 잠시 저장한다. 아직 해당 장치와 통신하기 전이거나 시간이 지나 기록이 만료되면 그 항목이 보이지 않을 수 있다.
+
 ### 이 Lesson에서 가져갈 것
 
 - **기억하기 (Recall):** Ethernet Frame의 MAC 목적지는 이번 링크의 다음 수신자다.
@@ -874,6 +887,8 @@ IP 패킷의 출발지는 PC인 192.168.0.100, 목적지는 외부 사이트를 
 <!-- learn-page-id: arp-cache-definition -->
 
 DHCP는 게이트웨이의 IP 주소를 알려 주지만, 그 IP에 대응하는 MAC 주소까지 알려 주지는 않는다. 따라서 PC는 통신이 필요할 때 ARP로 해당 IP의 MAC 주소를 구한다. 이렇게 알아낸 대응 관계는 **ARP 캐시(ARP cache)**에 잠시 저장되어, 다음 통신에서 매번 다시 물어보지 않도록 돕는다.
+
+Windows와 macOS에서는 `arp -a`로, Linux에서는 `ip neigh`로 기록을 확인할 수 있다. 게이트웨이 항목이 보이지 않으면 게이트웨이를 거쳐 다른 네트워크와 통신한 뒤 다시 확인해 보자.
 
 ### 이 Lesson에서 가져갈 것
 
